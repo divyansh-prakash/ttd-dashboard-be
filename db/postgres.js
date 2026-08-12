@@ -28,4 +28,9 @@ async function queryPostgres(sql, params = []) {
   }
 }
 
-module.exports = { queryPostgres };
+/** Closes the pool's connections — lets one-off scripts (e.g. the snapshot crons) exit promptly instead of lingering for idleTimeoutMillis. */
+async function closePool() {
+  await pool.end();
+}
+
+module.exports = { queryPostgres, closePool };

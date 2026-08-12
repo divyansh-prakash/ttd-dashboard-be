@@ -7,7 +7,7 @@ process.on('unhandledRejection', (err) => {
   console.error('[UNHANDLED REJECTION]', err?.message || err);
 });
 
-const failureQueueRouter      = require('./routes/failure-queue');
+const failureQueueRouter = require('./routes/failure-queue');
 const platformUrlMappingRouter = require('./routes/platform-url-mapping');
 const { getAllPlatformUrlMappings } = require('./repositories/platformUrlMap.repo');
 const { getContentIdCache } = require('./repositories/contentIdMap.repo');
@@ -36,7 +36,7 @@ app.use((req, res, next) => {
 });
 
 app.get('/health', (_req, res) => res.json({ status: 'ok' }));
-app.use('/api/failure-queue',        failureQueueRouter);
+app.use('/api/failure-queue', failureQueueRouter);
 app.use('/api/platform-url-mapping', platformUrlMappingRouter);
 
 console.log('[STARTUP] Pre-loading caches…');
@@ -45,16 +45,14 @@ Promise.all([
 ])
   .then(() => {
     console.log('[STARTUP] Caches warm. Starting server…');
-    app.listen(PORT, () => {
-      console.log(`[STARTUP] Server running on http://localhost:${PORT}`);
-      // Build dpttd content-ID cache in the background — Panel 2 awaits it on first request.
-      getContentIdCache().then(() => console.log('[STARTUP] dpttd content-ID cache ready'));
-    });
   })
   .catch((err) => {
     console.error('[STARTUP] Cache load failed, starting anyway:', err.message);
+  })
+  .finally(() => {
     app.listen(PORT, () => {
       console.log(`[STARTUP] Server running on http://localhost:${PORT}`);
+      // TODO_PN what's this cache
       getContentIdCache().then(() => console.log('[STARTUP] dpttd content-ID cache ready'));
     });
   });

@@ -11,9 +11,18 @@
  *   First run   → all 90 days missing → fetches everything from ClickHouse
  *   Normal run  → only yesterday missing → fetches just that one day
  *   After loss  → auto-detects gaps and refills them
+ *   Not ready yet → ClickHouse returns 0 rows for today/yesterday → leaves
+ *                   any existing snapshot untouched and retries next run,
+ *                   instead of overwriting good data with an empty one.
  *
- * Cron (run at 00:05 daily):
- *   5 0 * * * cd /path/to/ttd-dashboard-be && node scripts/pubmatic-snapshot.js >> logs/pubmatic-snapshot.log 2>&1
+ * Cron — run once daily at 11:15 IST (ctv_agg_data finishes landing the
+ * previous day's data ~11:00 IST; running earlier just re-fetches yesterday
+ * before it's ready). Requires CRON_TZ support (cronie/modern Vixie cron):
+ *   CRON_TZ=Asia/Kolkata
+ *   15 11 * * * cd /path/to/ttd-dashboard-be && node scripts/pubmatic-snapshot.js >> logs/pubmatic-snapshot.log 2>&1
+ * If your crontab doesn't support CRON_TZ and the server clock runs in UTC,
+ * use the UTC-equivalent time instead:
+ *   45 5 * * * cd /path/to/ttd-dashboard-be && node scripts/pubmatic-snapshot.js >> logs/pubmatic-snapshot.log 2>&1
  *
  * Requires: npm install @clickhouse/client redis  (already in package.json)
  */
@@ -24,7 +33,11 @@ const zlib = require('zlib');
 const { promisify }                 = require('util');
 const { createClient: chClient }    = require('@clickhouse/client');
 const { createClient: redisClient } = require('redis');
-const { SNAPSHOT_QUERY, SUMMARY_QUERY, REDIS } = require('../config/pubmatic-columns');
+const { SNAPSHOT_QUERY, SUMMARY_QUERY, REDIS, MATCHBY_ORDER, MATCHBY_LABELS } = require('../config/pubmatic-columns');
+const { effectiveDayOffset }        = require('../utils/effective-date');
+const { buildBreakdown }            = require('../utils/matchby-breakdown');
+const { getAllPlatformUrlMappings } = require('../repositories/platformUrlMap.repo');
+const { closePool }                 = require('../db/postgres');
 
 const gzip   = promisify(zlib.gzip);
 const gunzip = promisify(zlib.gunzip);
@@ -62,12 +75,14 @@ const FRESH_DAYS = 2; // always re-fetch today + yesterday regardless of cache
 
 function buildExpectedDates() {
   const dates = [];
+  const base  = new Date();
+  base.setDate(base.getDate() - effectiveDayOffset(base)); // before 11:00 IST, "today" shifts back a day
   for (let i = 0; i <= REDIS.retention; i++) {
-    const d = new Date();
+    const d = new Date(base);
     d.setDate(d.getDate() - i);
     dates.push(d.toISOString().slice(0, 10));
   }
-  return dates; // [today, yesterday, ..., 90 days ago]
+  return dates; // [effective today, effective yesterday, ..., 90 days ago]
 }
 
 async function getDatesToFetch(dates) {
@@ -112,14 +127,38 @@ async function fetchSummary(date) {
   return byRegion;
 }
 
-async function saveDay(date, rows, summary) {
+/**
+ * Precomputes the matchby breakdown for every (region, contentIdType)
+ * combination actually present in the day's rows, so reads never need to
+ * decompress+iterate the full day-key array — see utils/matchby-breakdown.js.
+ */
+function computeMatchbyMatrix(rows, urlMap) {
+  const regions = ['all', ...new Set(rows.map(r => r.region).filter(Boolean))];
+  const contentTypes = ['all', 'iris', 'nonIris'];
+  const matrix = {};
+  for (const region of regions) {
+    const regionRows = region === 'all' ? rows : rows.filter(r => r.region === region);
+    matrix[region] = {};
+    for (const ct of contentTypes) {
+      const ctRows = ct === 'all' ? regionRows
+        : ct === 'iris' ? regionRows.filter(r => Boolean(r.is_iris))
+        : regionRows.filter(r => !r.is_iris);
+      matrix[region][ct] = buildBreakdown(ctRows, { order: MATCHBY_ORDER, labels: MATCHBY_LABELS, keyField: 'appid', urlMap });
+    }
+  }
+  return matrix;
+}
+
+async function saveDay(date, rows, summary, urlMap) {
   const json       = JSON.stringify(rows);
   const compressed = await gzip(Buffer.from(json, 'utf8'));
   const encoded    = compressed.toString('base64');
+  const matchby    = computeMatchbyMatrix(rows, urlMap);
 
   await Promise.all([
-    redis.set(REDIS.dayKey(date),     encoded,                  { EX: REDIS.ttl }),
-    redis.set(REDIS.summaryKey(date), JSON.stringify(summary),  { EX: REDIS.ttl }),
+    redis.set(REDIS.dayKey(date),     encoded,                    { EX: REDIS.ttl }),
+    redis.set(REDIS.summaryKey(date), JSON.stringify(summary),    { EX: REDIS.ttl }),
+    redis.set(REDIS.matchbyKey(date), JSON.stringify(matchby),    { EX: REDIS.ttl }),
   ]);
 
   const rawKB  = Buffer.byteLength(json) / 1024;
@@ -140,7 +179,9 @@ async function run() {
   let skipped = 0;
 
   try {
+    const urlMap = await getAllPlatformUrlMappings();
     const allExpected = buildExpectedDates();
+    const freshDates  = new Set(allExpected.slice(0, FRESH_DAYS));
     const toFetch     = await getDatesToFetch(allExpected);
 
     console.log(`Expected : ${allExpected.length} days`);
@@ -167,10 +208,15 @@ async function run() {
       ]);
 
       if (rows.length === 0) {
-        console.log('no data, skipped.');
+        // Don't write anything — an existing snapshot (if any) is left as-is
+        // and this date stays eligible for retry on the next run instead of
+        // getting permanently bricked as an empty-but-present key.
+        console.log(freshDates.has(date)
+          ? 'no data from ClickHouse yet — leaving existing snapshot untouched, will retry next run.'
+          : 'no data, skipped.');
         skipped++;
       } else {
-        const { rows: rowCount, rawKB, compKB, ratio } = await saveDay(date, rows, summary);
+        const { rows: rowCount, rawKB, compKB, ratio } = await saveDay(date, rows, summary, urlMap);
         console.log(`${rowCount.toLocaleString()} rows | ${formatBytes(rawKB * 1024)} → ${formatBytes(compKB * 1024)} (${ratio}× compression)`);
         stored++;
       }
@@ -181,6 +227,7 @@ async function run() {
   } finally {
     await clickhouse.close();
     await redis.disconnect();
+    await closePool();
   }
 
   console.log(`\n── Done ──────────────────────────────────────────────────────────`);

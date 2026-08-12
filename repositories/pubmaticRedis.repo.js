@@ -28,6 +28,10 @@ function getRedis() {
     },
     ...(process.env.REDIS_PASSWORD ? { password: process.env.REDIS_PASSWORD } : {}),
   });
+  // Without this handler, a dropped connection (e.g. ECONNRESET) is an
+  // unhandled 'error' event and crashes the whole Node process — the client
+  // itself already auto-reconnects, so logging is enough here.
+  _redis.on('error', err => console.error('[pubmaticRedis] client error:', err.message));
   _redis.connect().catch(err => console.error('[pubmaticRedis] connect error:', err.message));
   return _redis;
 }
@@ -76,7 +80,9 @@ async function loadRowsByDay(dateFrom, dateTo, region) {
       ? rows.filter(r => r.region === region)
       : rows;
     if (filtered.length) byDay.set(dates[i], filtered);
-    flat.push(...filtered);
+    // Element-wise push: spread (`push(...filtered)`) overflows the call stack
+    // once a day snapshot exceeds V8's max argument count (~100k rows).
+    for (const r of filtered) flat.push(r);
   }
 
   return { byDay, flat };
@@ -142,4 +148,26 @@ async function countStoredDays(dateFrom, dateTo) {
   return values.filter(Boolean).length;
 }
 
-module.exports = { loadRows, loadRowsByDay, loadSummaries, countStoredDays };
+/**
+ * Loads the precomputed matchby-breakdown key (written by
+ * scripts/pubmatic-snapshot.js) for each day in the range.
+ * Returns Map<date, { [region|'all']: { [contentIdType]: breakdown } }> —
+ * dates with no precomputed key (not yet re-snapshotted since this feature
+ * shipped) are simply absent from the map; callers fall back to computing
+ * from loadRowsByDay's raw rows for those.
+ */
+async function loadMatchbyByDay(dateFrom, dateTo) {
+  const redis  = getRedis();
+  const dates  = datesInRange(dateFrom, dateTo);
+  const keys   = dates.map(REDIS.matchbyKey);
+  const values = await redis.mGet(keys);
+
+  const byDay = new Map();
+  for (let i = 0; i < dates.length; i++) {
+    if (!values[i]) continue;
+    byDay.set(dates[i], JSON.parse(values[i]));
+  }
+  return byDay;
+}
+
+module.exports = { loadRows, loadRowsByDay, loadSummaries, countStoredDays, loadMatchbyByDay };

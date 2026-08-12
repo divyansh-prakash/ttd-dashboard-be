@@ -645,7 +645,611 @@ async function getPlatformSegmentDetail({ dateFrom, dateTo, brandSafe, region, u
   return queryClickHouse(sql, db);
 }
 
+/**
+ * TTD matchby breakdown. matchedby values are composite: `<Category>_<Platform>`
+ * (e.g. G_Roku, C_Tubi, CG_Other) — the service splits them.
+ */
+async function getTtdMatchbyBreakdown({ dateFrom, dateTo, region, db }) {
+  const conds = [
+    `date >= '${dateFrom}'`,
+    `date <= '${dateTo}'`,
+    "NOT startsWith(contentid, 'iris')",
+    "matchedby != ''",
+  ];
+  if (region && region !== 'all') conds.push(`region = ${sq(region)}`);
+  const sql = `
+    SELECT matchedby, count() AS total_rows, SUM(total) AS total_hits
+    FROM ctv_stats
+    WHERE ${conds.join(' AND ')}
+    GROUP BY matchedby
+    ORDER BY total_hits DESC
+  `;
+  return queryClickHouse(sql, db);
+}
+
+/** Grand total over the period (iris excluded) — share denominator for the matchby card. */
+async function getTtdTotalHits({ dateFrom, dateTo, region, db }) {
+  const conds = [
+    `date >= '${dateFrom}'`,
+    `date <= '${dateTo}'`,
+    "NOT startsWith(contentid, 'iris')",
+  ];
+  if (region && region !== 'all') conds.push(`region = ${sq(region)}`);
+  const rows = await queryClickHouse(`SELECT SUM(total) AS total FROM ctv_stats WHERE ${conds.join(' AND ')}`, db);
+  return rows[0] || {};
+}
+
+/**
+ * KPI summary aggregate for the dashboard's 4 top cards — queried live rather
+ * than from the Redis day-snapshots, which freeze a day's total once it ages
+ * past the snapshot cron's 2-day refresh window while ctv_stats keeps
+ * accumulating rows for that date for weeks afterward (confirmed via
+ * cross-check: cached totals sat at 20-45% of the live total on several
+ * recent dates).
+ */
+async function getTtdSummaryAgg({ dateFrom, dateTo, region, db }) {
+  const conds = [
+    `date >= '${dateFrom}'`,
+    `date <= '${dateTo}'`,
+    "NOT startsWith(contentid, 'iris')",
+  ];
+  if (region && region !== 'all') conds.push(`region = ${sq(region)}`);
+  const sql = `
+    SELECT
+      SUM(total)                                                                   AS total_hits,
+      sumIf(total, success > 0)                                                    AS served_hits,
+      uniq(contentid)                                                              AS distinct_cids,
+      uniqIf(contentid, success > 0 AND matchedby != '' AND matchedby IS NOT NULL) AS served_distinct_cids
+    FROM ctv_stats
+    WHERE ${conds.join(' AND ')}
+  `;
+  const rows = await queryClickHouse(sql, db);
+  return rows[0] || { total_hits: 0, served_hits: 0, distinct_cids: 0, served_distinct_cids: 0 };
+}
+
+// ── Platform Breakdown (Explore) ────────────────────────────────────────────
+// TTD counterpart of pubmaticStats.repo.js's Platform Breakdown — same shape,
+// adapted for ctv_stats' thinner metadata (no genre/category/storeurl/content
+// url) and composite matchedby (`<Category>_<Platform>`, category = prefix
+// before the first `_`). Categories/order mirror TTD_MATCHBY_ORDER in
+// services/failure-queue.js — must stay in sync with the SQL aliases below.
+const TTD_STRONG_MATCHBY = ['C', 'S'];
+const TTD_WEAK_MATCHBY   = ['G', 'CG'];
+const TTD_ALL_MATCHBY    = ['C', 'S', 'CG', 'G'];
+
+// contentid is never blank in ctv_stats (always some hash-like identifier,
+// even for totally unmatched rows) so it carries no signal here — confirmed
+// via direct query, unlike Pubmatic's content_id which is genuinely optional.
+// series' "no value" placeholder is the literal string '0', not '' — also
+// confirmed against real data, so title is really the only reliable signal.
+// Kept single-line (no embedded newlines) so it drops cleanly into one
+// SELECT-column line wherever it's used, instead of breaking the line up.
+const TTD_FIELDS_BLANK_COND =
+  "((title = '' OR title IS NULL) AND (series = '0' OR series = '' OR series IS NULL))";
+
+function ttdNotEnoughDataCond() {
+  const weakPrefixes = TTD_WEAK_MATCHBY.map(c => `startsWith(matchedby, ${sq(c + '_')})`).join(' OR ');
+  return `(${TTD_FIELDS_BLANK_COND} AND (${weakPrefixes} OR success = 0))`;
+}
+function ttdSomeDataAvailableCond() {
+  const strongPrefixes = TTD_STRONG_MATCHBY.map(c => `startsWith(matchedby, ${sq(c + '_')})`).join(' OR ');
+  return `(NOT (${strongPrefixes}) AND NOT ${TTD_FIELDS_BLANK_COND})`;
+}
+/** Extra WHERE condition for one drilldown metric — null means no extra filter (the "total" metric). */
+// ── Content Quality — Daily ─────────────────────────────────────────────────
+// Field-presence metrics — content_id excluded (confirmed elsewhere in this
+// file: contentid is never blank in ctv_stats, so a presence % for it would
+// always read ~100% and isn't informative). series' "no value" placeholder is
+// the literal string '0', not '' — same convention as ttdNotEnoughDataCond.
+const TTD_QUALITY_METRICS = [
+  { code: 'title',   label: 'Title',   field: 'title_present',   cond: "(title != '' AND title IS NOT NULL)" },
+  { code: 'series',  label: 'Series',  field: 'series_present',  cond: "(series != '0' AND series != '' AND series IS NOT NULL)" },
+  { code: 'channel', label: 'Channel', field: 'channel_present', cond: "(channel != '' AND channel IS NOT NULL)" },
+];
+
+// Two independent filter axes, ANDable in the same drilldown query — mirrors
+// pubmaticStats.repo.js's split. "matchedby" family: total/matched/not_matched/
+// not_enough_data/some_data_available/<category code>. "quality" family:
+// <field>_present.
+function ttdMatchedbyCondition(filter) {
+  if (!filter || filter === 'all' || filter === 'total') return null;
+  if (filter === 'matched')             return 'success > 0';
+  if (filter === 'not_matched')         return 'success = 0';
+  if (filter === 'not_enough_data')     return ttdNotEnoughDataCond();
+  if (filter === 'some_data_available') return ttdSomeDataAvailableCond();
+  if (TTD_ALL_MATCHBY.includes(filter)) return `startsWith(matchedby, ${sq(filter + '_')})`;
+  return null;
+}
+function ttdQualityCondition(filter) {
+  if (!filter || filter === 'all') return null;
+  const present = TTD_QUALITY_METRICS.find(m => m.code + '_present' === filter);
+  if (present) return present.cond;
+  const missing = TTD_QUALITY_METRICS.find(m => m.code + '_missing' === filter);
+  return missing ? `NOT ${missing.cond}` : null;
+}
+/** Legacy single-condition resolver — kept for callers that still pass one `metric` value. */
+function ttdMetricCondition(metric) {
+  return ttdMatchedbyCondition(metric) ?? ttdQualityCondition(metric);
+}
+
+/** One row per (date, url): total + count of rows carrying each content field. Always live ClickHouse. */
+async function getTtdContentQualityDailyRows({ dateFrom, dateTo, region, urls, db }) {
+  const conds = [
+    `date >= '${dateFrom}'`,
+    `date <= '${dateTo}'`,
+    "NOT startsWith(contentid, 'iris')",
+  ];
+  if (region && region !== 'all') conds.push(`region = ${sq(region)}`);
+  if (urls) conds.push(urls.length ? `url IN (${urls.map(sq).join(',')})` : '1 = 0');
+
+  const selects = [
+    'toString(date) AS date',
+    'url',
+    'SUM(total) AS total_sum',
+    ...TTD_QUALITY_METRICS.map(m => `sumIf(total, ${m.cond}) AS ${m.field}`),
+  ];
+  const sql = [
+    'SELECT',
+    selects.map(s => `  ${s}`).join(',\n'),
+    'FROM ctv_stats',
+    `WHERE ${conds.join('\n  AND ')}`,
+    'GROUP BY date, url',
+  ].join('\n');
+  const rows = await queryClickHouse(sql, db);
+  return { rows, sql };
+}
+
+// ── Content quality intelligence (drilldown rows) ───────────────────────────
+// Shares its text-quality heuristics with pubmaticStats.repo.js's classifyQualityText
+// (placeholder / generic / too-short) — no content_id rule needed here since
+// content_id isn't a TTD quality metric (see note above).
+const TTD_GARBAGE_TERMS_QUALITY = ['epg', 'vod', 'live'];
+const TTD_PLACEHOLDER_RE = /\{.*\}/; // TTD's own placeholder shape is single-or-double brace, e.g. {showname} — see getTtdTopUnmatched
+const TTD_MIN_TEXT_LEN = 3;
+
+function classifyTtdQualityText(value, fieldName) {
+  if (!value) return { flag: 'missing', note: `No ${fieldName} on this row` };
+  if (TTD_PLACEHOLDER_RE.test(value)) return { flag: 'placeholder', note: 'Unfilled template placeholder' };
+  if (TTD_GARBAGE_TERMS_QUALITY.includes(value.toLowerCase())) return { flag: 'generic', note: `Generic non-descriptive ${fieldName} ("${value}")` };
+  if (value.trim().length < TTD_MIN_TEXT_LEN) return { flag: 'too_short', note: `${fieldName} shorter than ${TTD_MIN_TEXT_LEN} characters` };
+  return { flag: 'ok', note: null };
+}
+
+/** Only meaningful for the presence metrics — returns null for everything else (no Quality column shown). */
+function ttdQualityFlagFor(metric, row) {
+  if (metric === 'title_present')  return classifyTtdQualityText(row.title, 'title');
+  if (metric === 'series_present') return classifyTtdQualityText(row.series === '0' ? '' : row.series, 'series');
+  return null;
+}
+
+/** One row per url: total + not-enough-data/some-data-available/not-matched + per-category sums. */
+async function getTtdPlatformBreakdownAgg({ dateFrom, dateTo, region, db }) {
+  const conds = [
+    `date >= '${dateFrom}'`,
+    `date <= '${dateTo}'`,
+    "NOT startsWith(contentid, 'iris')",
+  ];
+  if (region && region !== 'all') conds.push(`region = ${sq(region)}`);
+
+  const selects = [
+    'url',
+    'SUM(total) AS total_sum',
+    `sumIf(total, ${ttdNotEnoughDataCond()}) AS not_enough_data`,
+    `sumIf(total, ${ttdSomeDataAvailableCond()}) AS some_data_available`,
+    'sumIf(total, success = 0) AS not_matched',
+    ...TTD_ALL_MATCHBY.map(c => `sumIf(total, startsWith(matchedby, ${sq(c + '_')})) AS cat_${c.toLowerCase()}`),
+  ];
+  const sql = [
+    'SELECT',
+    selects.map(s => `  ${s}`).join(',\n'),
+    'FROM ctv_stats',
+    `WHERE ${conds.join('\n  AND ')}`,
+    'GROUP BY url',
+    'ORDER BY total_sum DESC',
+  ].join('\n');
+  const rows = await queryClickHouse(sql, db);
+  return { rows, sql };
+}
+
+/**
+ * Individual content rows behind one platform + one breakdown metric — the
+ * drilldown table opened in a new tab from Platform Breakdown. urls/excludeUrls
+ * mirror the Pubmatic drilldown's appids/excludeAppids convention (inclusive
+ * list for a known platform, exclusive list for "Unknown").
+ */
+/** Shared date/region/url/matchedby/quality WHERE-builder for both the row list and the summary queries below. */
+function ttdDrilldownConds({ dateFrom, dateTo, region, urls, excludeUrls, matchedbyFilter, qualityFilter }) {
+  const conds = [
+    `date >= '${dateFrom}'`,
+    `date <= '${dateTo}'`,
+    "NOT startsWith(contentid, 'iris')",
+  ];
+  if (region && region !== 'all') conds.push(`region = ${sq(region)}`);
+  if (urls)        conds.push(urls.length ? `url IN (${urls.map(sq).join(',')})` : '1 = 0');
+  if (excludeUrls) conds.push(excludeUrls.length ? `url NOT IN (${excludeUrls.map(sq).join(',')})` : '1 = 1');
+  const mbc = ttdMatchedbyCondition(matchedbyFilter);
+  if (mbc) conds.push(mbc);
+  const qc = ttdQualityCondition(qualityFilter);
+  if (qc) conds.push(qc);
+  return conds;
+}
+
+async function getTtdPlatformDrilldown({ dateFrom, dateTo, region, urls = null, excludeUrls = null, matchedbyFilter, qualityFilter, limit = 100, offset = 0, db }) {
+  const conds = ttdDrilldownConds({ dateFrom, dateTo, region, urls, excludeUrls, matchedbyFilter, qualityFilter });
+
+  const cols = ['title', 'series', 'contentid', 'channel', 'segment', 'matchedby', 'url'];
+  const sql = [
+    'SELECT',
+    [...cols, 'SUM(total) AS total_count'].map(c => `  ${c}`).join(',\n'),
+    'FROM ctv_stats',
+    `WHERE ${conds.join('\n  AND ')}`,
+    'GROUP BY',
+    cols.map(c => `  ${c}`).join(',\n'),
+    'ORDER BY total_count DESC',
+    `LIMIT ${limit + 1} OFFSET ${offset}`,
+  ].join('\n');
+  const rows = await queryClickHouse(sql, db);
+  return { rows, sql };
+}
+
+/**
+ * Distinct-content-ID summary (total / matched / unmatched) for the drilldown
+ * row view — mirrors getPubmaticDrilldownSummary. contentid is never blank in
+ * ctv_stats (confirmed elsewhere in this file), so unlike Pubmatic there's no
+ * "content_id != ''" filter to add — every row already has one.
+ */
+async function getTtdDrilldownSummary({ dateFrom, dateTo, region, urls = null, excludeUrls = null, matchedbyFilter, qualityFilter, db }) {
+  const conds = ttdDrilldownConds({ dateFrom, dateTo, region, urls, excludeUrls, matchedbyFilter, qualityFilter });
+  const sql = [
+    'SELECT',
+    [
+      'SUM(total) AS total_requests',
+      'uniq(contentid) AS total_content_ids',
+      'uniqIf(contentid, success > 0) AS matched_content_ids',
+    ].map(s => `  ${s}`).join(',\n'),
+    'FROM ctv_stats',
+    `WHERE ${conds.join('\n  AND ')}`,
+  ].join('\n');
+  const rows = await queryClickHouse(sql, db);
+  return { row: rows[0] || { total_requests: 0, total_content_ids: 0, matched_content_ids: 0 }, sql };
+}
+
+// Generic non-descriptive titles seen in real unmatched data — industry jargon
+// standing in for a real title (not a template-placeholder pattern like {showname}).
+const GARBAGE_GENERIC_TITLES = ['epg', 'vod', 'live'];
+
+/**
+ * Highest-volume unmatched url+contentid pairs — TTD counterpart of Pubmatic's
+ * Top Unmatched worklist. dateConditions() already includes success=0 (TTD's
+ * "unmatched" condition) and the always-on iris exclusion (no toggle for TTD).
+ * The `any(title)` alias is deliberately NOT named `title` — aliasing an
+ * aggregate to its own source column name confuses ClickHouse's binder
+ * whenever a WHERE condition (hideGarbage) also references that column name.
+ */
+async function getTtdTopUnmatched({ dateFrom, dateTo, region, includeNoContentId = false, knownUrls = null, excludeUrls = null, search = '', hideGarbage = false, knownPlatformNames = [], limit = 50, offset = 0, db = DEFAULT_DB }) {
+  const conds = dateConditions(dateFrom, dateTo, null, region);
+  if (!includeNoContentId) conds.push(`contentid != ''`);
+  if (knownUrls) conds.push(knownUrls.length ? `url IN (${knownUrls.map(sq).join(',')})` : '1 = 0');
+  if (excludeUrls?.length) conds.push(`url NOT IN (${excludeUrls.map(sq).join(',')})`);
+  if (search) conds.push(`(positionCaseInsensitive(url, ${sq(search)}) > 0 OR positionCaseInsensitive(contentid, ${sq(search)}) > 0)`);
+  if (hideGarbage) {
+    const junkTitles = [...GARBAGE_GENERIC_TITLES, ...knownPlatformNames.map(p => p.toLowerCase())];
+    // Single OR double curly braces — TTD data has both ({showname} as well as {{IRIS_ID}}).
+    conds.push(`NOT (
+      match(contentid, '\\{.*\\}')
+      OR match(title, '\\{.*\\}')
+      OR lower(title) IN (${junkTitles.map(sq).join(',')})
+    )`);
+  }
+  const sql = `
+    SELECT url, contentid, any(title) AS content_title, SUM(total) AS total
+    FROM ctv_stats
+    WHERE ${conds.join(' AND ')}
+    GROUP BY url, contentid
+    ORDER BY total DESC
+    LIMIT ${limit + 1} OFFSET ${offset}
+  `;
+  return queryClickHouse(sql, db);
+}
+
+/**
+ * Distinct unknown (unmapped) urls ranked by total hits — populates the
+ * Platform filter dropdown when scope is "Unknown". Deliberately duplicates
+ * getTtdTopUnmatched's condition-building rather than sharing it, so that
+ * function's already-verified query stays untouched. Capped at 200 rows since
+ * this feeds a dropdown, not a paginated table.
+ */
+async function getTtdUnknownAppids({ dateFrom, dateTo, region, includeNoContentId = false, knownUrls = [], search = '', hideGarbage = false, knownPlatformNames = [], db = DEFAULT_DB }) {
+  const conds = dateConditions(dateFrom, dateTo, null, region);
+  if (!includeNoContentId) conds.push(`contentid != ''`);
+  conds.push(knownUrls.length ? `url NOT IN (${knownUrls.map(sq).join(',')})` : '1 = 1');
+  if (search) conds.push(`(positionCaseInsensitive(url, ${sq(search)}) > 0 OR positionCaseInsensitive(contentid, ${sq(search)}) > 0)`);
+  if (hideGarbage) {
+    const junkTitles = [...GARBAGE_GENERIC_TITLES, ...knownPlatformNames.map(p => p.toLowerCase())];
+    conds.push(`NOT (
+      match(contentid, '\\{.*\\}')
+      OR match(title, '\\{.*\\}')
+      OR lower(title) IN (${junkTitles.map(sq).join(',')})
+    )`);
+  }
+  const sql = `
+    SELECT url, SUM(total) AS total
+    FROM ctv_stats
+    WHERE ${conds.join(' AND ')}
+    GROUP BY url
+    ORDER BY total DESC
+    LIMIT 200
+  `;
+  return queryClickHouse(sql, db);
+}
+
+/**
+ * Ranked distinct field values (title or channel) by total unmatched volume —
+ * feeds the Top Unmatched "Group by" selector's title/channel modes. Both are
+ * plain single-valued columns (no exploding needed, unlike Pubmatic's genre).
+ */
+async function getTtdUnmatchedGroupedByField({ dateFrom, dateTo, region, field, includeNoContentId = false, knownUrls = null, excludeUrls = null, search = '', hideGarbage = false, knownPlatformNames = [], limit = 50, offset = 0, db = DEFAULT_DB }) {
+  const conds = dateConditions(dateFrom, dateTo, null, region);
+  if (!includeNoContentId) conds.push(`contentid != ''`);
+  if (knownUrls) conds.push(knownUrls.length ? `url IN (${knownUrls.map(sq).join(',')})` : '1 = 0');
+  if (excludeUrls?.length) conds.push(`url NOT IN (${excludeUrls.map(sq).join(',')})`);
+  if (search) conds.push(`(positionCaseInsensitive(url, ${sq(search)}) > 0 OR positionCaseInsensitive(contentid, ${sq(search)}) > 0)`);
+  if (hideGarbage) {
+    const junkTitles = [...GARBAGE_GENERIC_TITLES, ...knownPlatformNames.map(p => p.toLowerCase())];
+    conds.push(`NOT (
+      match(contentid, '\\{.*\\}')
+      OR match(title, '\\{.*\\}')
+      OR lower(title) IN (${junkTitles.map(sq).join(',')})
+    )`);
+  }
+  const col = field === 'channel' ? 'channel' : 'title';
+  const sql = `
+    SELECT ${col} AS val, SUM(total) AS total
+    FROM ctv_stats
+    WHERE ${conds.join(' AND ')}
+    GROUP BY ${col}
+    ORDER BY total DESC
+    LIMIT ${limit + 1} OFFSET ${offset}
+  `;
+  return queryClickHouse(sql, db);
+}
+
+/**
+ * Drill-down behind ONE grouped title/channel bucket — ranked url+contentid
+ * rows matching that exact value. Same output shape as getTtdTopUnmatched so
+ * the FE can reuse its existing row rendering and detail-drawer wiring.
+ */
+async function getTtdUnmatchedGroupedItems({ dateFrom, dateTo, region, field, value, includeNoContentId = false, knownUrls = null, excludeUrls = null, search = '', hideGarbage = false, knownPlatformNames = [], limit = 50, offset = 0, db = DEFAULT_DB }) {
+  const conds = dateConditions(dateFrom, dateTo, null, region);
+  if (!includeNoContentId) conds.push(`contentid != ''`);
+  if (knownUrls) conds.push(knownUrls.length ? `url IN (${knownUrls.map(sq).join(',')})` : '1 = 0');
+  if (excludeUrls?.length) conds.push(`url NOT IN (${excludeUrls.map(sq).join(',')})`);
+  if (search) conds.push(`(positionCaseInsensitive(url, ${sq(search)}) > 0 OR positionCaseInsensitive(contentid, ${sq(search)}) > 0)`);
+  if (hideGarbage) {
+    const junkTitles = [...GARBAGE_GENERIC_TITLES, ...knownPlatformNames.map(p => p.toLowerCase())];
+    conds.push(`NOT (
+      match(contentid, '\\{.*\\}')
+      OR match(title, '\\{.*\\}')
+      OR lower(title) IN (${junkTitles.map(sq).join(',')})
+    )`);
+  }
+  const col = field === 'channel' ? 'channel' : 'title';
+  conds.push(`${col} = ${sq(value)}`);
+
+  const sql = `
+    SELECT url, contentid, any(title) AS content_title, SUM(total) AS total
+    FROM ctv_stats
+    WHERE ${conds.join(' AND ')}
+    GROUP BY url, contentid
+    ORDER BY total DESC
+    LIMIT ${limit + 1} OFFSET ${offset}
+  `;
+  return queryClickHouse(sql, db);
+}
+
+/**
+ * Full detail for a single Top Unmatched row (one exact url+contentid pair) —
+ * a representative metadata record plus a date x region volume breakdown.
+ * `success=0` mirrors the same "unmatched" condition as the list query
+ * (dateConditions), scoped down to this one exact pair.
+ */
+async function getTtdUnmatchedMeta({ dateFrom, dateTo, region, url, contentId, db = DEFAULT_DB }) {
+  const conds = [...dateConditions(dateFrom, dateTo, null, region), `url = ${sq(url)}`, `contentid = ${sq(contentId)}`];
+  const sql = `
+    SELECT
+      any(title)       AS contentTitle,
+      any(series)       AS seriesName,
+      any(season)       AS seasonNum,
+      any(episode)      AS episodeNum,
+      any(channel)      AS channelName,
+      any(segment)      AS segmentName,
+      any(isbrandsafe)  AS brandSafe,
+      SUM(total)        AS total
+    FROM ctv_stats
+    WHERE ${conds.join(' AND ')}
+    GROUP BY url, contentid
+  `;
+  const rows = await queryClickHouse(sql, db);
+  return rows[0] || null;
+}
+
+/** Date x region volume breakdown for a single url+contentid pair. */
+async function getTtdUnmatchedByDayRegion({ dateFrom, dateTo, region, url, contentId, db = DEFAULT_DB }) {
+  const conds = [...dateConditions(dateFrom, dateTo, null, region), `url = ${sq(url)}`, `contentid = ${sq(contentId)}`];
+  const sql = `
+    SELECT toString(date) AS date, region, SUM(total) AS total
+    FROM ctv_stats
+    WHERE ${conds.join(' AND ')}
+    GROUP BY date, region
+    ORDER BY date ASC
+  `;
+  return queryClickHouse(sql, db);
+}
+
+/**
+ * Per-url, per-matchedby matched totals — feeds the "Top Matched" outer table
+ * (platform x category, ranked by volume). matchedby is composite
+ * `<Category>_<Platform>` (e.g. G_Roku); the service splits off the category
+ * prefix and resolves platform via urlMap uniformly (not the embedded suffix),
+ * consistent with the Daily Matchby table's established choice. `categories`
+ * filters on the prefix via startsWith since the composite value isn't a
+ * plain equality match.
+ */
+async function getTtdMatchedByPlatform({ dateFrom, dateTo, region, knownUrls = null, excludeUrls = null, categories = [], db = DEFAULT_DB }) {
+  const conds = [
+    'success > 0',
+    `date >= '${dateFrom}'`,
+    `date <= '${dateTo}'`,
+    "NOT startsWith(contentid, 'iris')",
+    "matchedby != ''",
+    "matchedby IS NOT NULL",
+  ];
+  if (region && region !== 'all') conds.push(`region = ${sq(region)}`);
+  if (knownUrls) conds.push(knownUrls.length ? `url IN (${knownUrls.map(sq).join(',')})` : '1 = 0');
+  if (excludeUrls?.length) conds.push(`url NOT IN (${excludeUrls.map(sq).join(',')})`);
+  if (categories.length) conds.push(`(${categories.map(c => `startsWith(matchedby, ${sq(c + '_')})`).join(' OR ')})`);
+  const sql = `
+    SELECT url, matchedby, SUM(total) AS total
+    FROM ctv_stats
+    WHERE ${conds.join(' AND ')}
+    GROUP BY url, matchedby
+  `;
+  return queryClickHouse(sql, db);
+}
+
+/**
+ * Distinct unknown (unmapped) urls ranked by MATCHED hits — populates the Top
+ * Matched Platform filter dropdown when scope is "Unknown". Separate from
+ * getTtdUnknownAppids (that one is unmatched-scoped, feeds Top Unmatched).
+ */
+async function getTtdMatchedUnknownUrls({ dateFrom, dateTo, region, knownUrls = [], categories = [], db = DEFAULT_DB }) {
+  const conds = [
+    'success > 0',
+    `date >= '${dateFrom}'`,
+    `date <= '${dateTo}'`,
+    "NOT startsWith(contentid, 'iris')",
+    "matchedby != ''",
+    "matchedby IS NOT NULL",
+  ];
+  if (region && region !== 'all') conds.push(`region = ${sq(region)}`);
+  conds.push(knownUrls.length ? `url NOT IN (${knownUrls.map(sq).join(',')})` : '1 = 1');
+  if (categories.length) conds.push(`(${categories.map(c => `startsWith(matchedby, ${sq(c + '_')})`).join(' OR ')})`);
+  const sql = `
+    SELECT url, SUM(total) AS total
+    FROM ctv_stats
+    WHERE ${conds.join(' AND ')}
+    GROUP BY url
+    ORDER BY total DESC
+    LIMIT 200
+  `;
+  return queryClickHouse(sql, db);
+}
+
+/**
+ * Ranked url+contentid rows behind ONE (platform, category) Top Matched row —
+ * the "why" drill-down, mirrors getTtdTopUnmatched's shape but success>0 and
+ * scoped to one category's matchedby prefix.
+ */
+async function getTtdMatchedContentRows({ dateFrom, dateTo, region, category, knownUrls = null, excludeUrls = null, search = '', limit = 50, offset = 0, db = DEFAULT_DB }) {
+  const conds = [
+    'success > 0',
+    `date >= '${dateFrom}'`,
+    `date <= '${dateTo}'`,
+    "NOT startsWith(contentid, 'iris')",
+    `startsWith(matchedby, ${sq(category + '_')})`,
+  ];
+  if (region && region !== 'all') conds.push(`region = ${sq(region)}`);
+  if (knownUrls) conds.push(knownUrls.length ? `url IN (${knownUrls.map(sq).join(',')})` : '1 = 0');
+  if (excludeUrls?.length) conds.push(`url NOT IN (${excludeUrls.map(sq).join(',')})`);
+  if (search) conds.push(`(positionCaseInsensitive(url, ${sq(search)}) > 0 OR positionCaseInsensitive(contentid, ${sq(search)}) > 0)`);
+  const sql = `
+    SELECT url, contentid, any(title) AS content_title, SUM(total) AS total
+    FROM ctv_stats
+    WHERE ${conds.join(' AND ')}
+    GROUP BY url, contentid
+    ORDER BY total DESC
+    LIMIT ${limit + 1} OFFSET ${offset}
+  `;
+  return queryClickHouse(sql, db);
+}
+
+/**
+ * Full detail for a single Top Matched row (one exact url+contentid pair) —
+ * matched (success>0) counterpart of getTtdUnmatchedMeta.
+ */
+async function getTtdMatchedMeta({ dateFrom, dateTo, region, url, contentId, db = DEFAULT_DB }) {
+  const conds = [
+    'success > 0',
+    `date >= '${dateFrom}'`,
+    `date <= '${dateTo}'`,
+    "NOT startsWith(contentid, 'iris')",
+    `url = ${sq(url)}`,
+    `contentid = ${sq(contentId)}`,
+  ];
+  if (region && region !== 'all') conds.push(`region = ${sq(region)}`);
+  const sql = `
+    SELECT
+      any(title)        AS contentTitle,
+      any(series)        AS seriesName,
+      any(season)        AS seasonNum,
+      any(episode)       AS episodeNum,
+      any(channel)       AS channelName,
+      any(segment)       AS segmentName,
+      any(isbrandsafe)   AS brandSafe,
+      any(matchedby)     AS matchedByCode,
+      SUM(total)         AS total
+    FROM ctv_stats
+    WHERE ${conds.join(' AND ')}
+    GROUP BY url, contentid
+  `;
+  const rows = await queryClickHouse(sql, db);
+  return rows[0] || null;
+}
+
+/** Date x region volume breakdown for a single matched url+contentid pair. */
+async function getTtdMatchedByDayRegion({ dateFrom, dateTo, region, url, contentId, db = DEFAULT_DB }) {
+  const conds = [
+    'success > 0',
+    `date >= '${dateFrom}'`,
+    `date <= '${dateTo}'`,
+    "NOT startsWith(contentid, 'iris')",
+    `url = ${sq(url)}`,
+    `contentid = ${sq(contentId)}`,
+  ];
+  if (region && region !== 'all') conds.push(`region = ${sq(region)}`);
+  const sql = `
+    SELECT toString(date) AS date, region, SUM(total) AS total
+    FROM ctv_stats
+    WHERE ${conds.join(' AND ')}
+    GROUP BY date, region
+    ORDER BY date ASC
+  `;
+  return queryClickHouse(sql, db);
+}
+
 module.exports = {
+  getTtdMatchbyBreakdown,
+  getTtdTotalHits,
+  getTtdSummaryAgg,
+  getTtdPlatformBreakdownAgg,
+  getTtdPlatformDrilldown,
+  getTtdDrilldownSummary,
+  ttdMatchedbyCondition,
+  ttdQualityCondition,
+  getTtdContentQualityDailyRows,
+  ttdQualityFlagFor,
+  TTD_QUALITY_METRICS,
+  getTtdTopUnmatched,
+  getTtdUnknownAppids,
+  getTtdUnmatchedMeta,
+  getTtdUnmatchedByDayRegion,
+  getTtdUnmatchedGroupedByField,
+  getTtdUnmatchedGroupedItems,
+  getTtdMatchedByPlatform,
+  getTtdMatchedUnknownUrls,
+  getTtdMatchedContentRows,
+  getTtdMatchedMeta,
+  getTtdMatchedByDayRegion,
   getCtvContentHits,
   getSegmentRankings,
   getSegmentDetail,

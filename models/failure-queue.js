@@ -1,7 +1,11 @@
+const { effectiveDayOffset } = require('../utils/effective-date');
+
 const DEFAULT_DAYS = 3;
 
-const today   = () => new Date().toISOString().slice(0, 10);
-const daysAgo = n  => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
+// Shifted back an extra day until ClickHouse finishes landing the previous
+// day's data (~11:00 IST) — see utils/effective-date.js.
+const today   = () => daysAgo(0);
+const daysAgo = n  => new Date(Date.now() - (n + effectiveDayOffset()) * 86400000).toISOString().slice(0, 10);
 
 function parseByPlatformQuery(query) {
   const { dateFrom, dateTo, platforms, channel, brandSafe, region, partner } = query;

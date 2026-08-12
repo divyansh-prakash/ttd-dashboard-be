@@ -62,23 +62,31 @@ const COLUMNS = {
  *   - getPubmaticContentGap
  *   - Hourly trend queries
  */
-const STORED_FIELDS = ['appid', 'matchedby', 'region', 'total', 'distinct_cids'];
+const STORED_FIELDS = ['appid', 'matchedby', 'region', 'is_iris', 'total', 'distinct_cids'];
 
 /**
  * The SELECT the snapshot script runs for each missing day.
- * Grouped by (appid, matchedby, region) — the right granularity for region filtering.
+ * Grouped by (appid, matchedby, region, is_iris) — is_iris splits each combo
+ * so IRIS/NON-IRIS filtering (see irisCond in pubmaticStats.repo.js — must
+ * stay the identical predicate) can be answered straight from Redis instead
+ * of a live ClickHouse query.
  */
 const SNAPSHOT_QUERY = (date) => `
   SELECT
     appid,
     matchedby,
     region,
+    content_id ILIKE '%iris%' AS is_iris,
     SUM(total_count)  AS total,
     uniq(content_id)  AS distinct_cids
   FROM ${TABLE}
   WHERE date = '${date}'
-  GROUP BY appid, matchedby, region
+  GROUP BY appid, matchedby, region, is_iris
 `;
+
+/** PB_* matchedby taxonomy — single source of truth, shared by services/failure-queue.js and the snapshot scripts (which precompute the matchby-breakdown Redis key). Keep in sync with the FE's own copy in dashboard-2/pubmatic-matchby/pubmatic-matchby.component.ts (backend matchLabel wins in the UI when present — see CLAUDE.md). */
+const MATCHBY_LABELS = { PB_C: 'ContentId', PB_U: 'URL', PB_TS: 'Title & Series', PB_S: 'Series', PB_CAT: 'Category', PB_G: 'Genre', PB_DS: 'Domain Slug', PB_D: 'Domain', PB_R: 'Rating' };
+const MATCHBY_ORDER  = ['PB_C', 'PB_U', 'PB_TS', 'PB_S', 'PB_CAT', 'PB_G', 'PB_DS', 'PB_D', 'PB_R'];
 
 
 /**
@@ -111,6 +119,16 @@ const REDIS = {
   /** One key per day: ctv:pubmatic:summary:2026-06-15 → JSON object keyed by region: { "us-east-1": { total_rows, served_rows }, ... } */
   summaryKey: (date) => `ctv:pubmatic:summary:${date}`,
 
+  /**
+   * One key per day: ctv:pubmatic:matchby:2026-06-15 → plain JSON (no gzip — a
+   * few KB), precomputed at snapshot time so the Matchby Daily table never
+   * needs to decompress+iterate the full day-key row array on read.
+   * Shape: { [region|'all']: { [contentIdType]: <breakdown> } }, where
+   * <breakdown> is { total, matched, unmatched, matchedPct, unmatchedPct,
+   * categories[], platforms[] } — see utils/matchby-breakdown.js.
+   */
+  matchbyKey: (date) => `ctv:pubmatic:matchby:${date}`,
+
   /** Sorted set index of all stored dates — for cheap range lookups */
   daysIndex:  'ctv:pubmatic:days',
 
@@ -122,4 +140,4 @@ const REDIS = {
 };
 
 
-module.exports = { TABLE, COLUMNS, SNAPSHOT_QUERY, SUMMARY_QUERY, STORED_FIELDS, REDIS };
+module.exports = { TABLE, COLUMNS, SNAPSHOT_QUERY, SUMMARY_QUERY, STORED_FIELDS, REDIS, MATCHBY_LABELS, MATCHBY_ORDER };

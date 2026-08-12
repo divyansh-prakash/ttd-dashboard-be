@@ -1,0 +1,1349 @@
+◇ injected env (15) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+
+── Pubmatic snapshot: 2026-06-20T06:00:01.722Z ────────────────
+
+Expected : 91 days
+In Redis : 26 days (up to date)
+To fetch : 65 days (2 forced-fresh + missing)
+
+Fetching 65 day(s) from ClickHouse…
+
+[1/65] 2026-03-22 → no data, skipped.
+[2/65] 2026-03-23 → no data, skipped.
+[3/65] 2026-03-24 → no data, skipped.
+[4/65] 2026-03-25 → no data, skipped.
+[5/65] 2026-03-26 → no data, skipped.
+[6/65] 2026-03-27 → no data, skipped.
+[7/65] 2026-03-28 → no data, skipped.
+[8/65] 2026-03-29 → no data, skipped.
+[9/65] 2026-03-30 → no data, skipped.
+[10/65] 2026-03-31 → no data, skipped.
+[11/65] 2026-04-01 → no data, skipped.
+[12/65] 2026-04-02 → no data, skipped.
+[13/65] 2026-04-03 → no data, skipped.
+[14/65] 2026-04-04 → no data, skipped.
+[15/65] 2026-04-05 → no data, skipped.
+[16/65] 2026-04-06 → no data, skipped.
+[17/65] 2026-04-07 → no data, skipped.
+[18/65] 2026-04-08 → no data, skipped.
+[19/65] 2026-04-09 → no data, skipped.
+[20/65] 2026-04-10 → no data, skipped.
+[21/65] 2026-04-11 → no data, skipped.
+[22/65] 2026-04-12 → no data, skipped.
+[23/65] 2026-04-13 → no data, skipped.
+[24/65] 2026-04-14 → no data, skipped.
+[25/65] 2026-04-15 → no data, skipped.
+[26/65] 2026-04-16 → no data, skipped.
+[27/65] 2026-04-17 → no data, skipped.
+[28/65] 2026-04-18 → no data, skipped.
+[29/65] 2026-04-19 → no data, skipped.
+[30/65] 2026-04-20 → no data, skipped.
+[31/65] 2026-04-21 → no data, skipped.
+[32/65] 2026-04-22 → no data, skipped.
+[33/65] 2026-04-23 → no data, skipped.
+[34/65] 2026-04-24 → no data, skipped.
+[35/65] 2026-04-25 → no data, skipped.
+[36/65] 2026-04-26 → no data, skipped.
+[37/65] 2026-04-27 → no data, skipped.
+[38/65] 2026-04-28 → no data, skipped.
+[39/65] 2026-04-29 → no data, skipped.
+[40/65] 2026-04-30 → no data, skipped.
+[41/65] 2026-05-01 → no data, skipped.
+[42/65] 2026-05-02 → no data, skipped.
+[43/65] 2026-05-03 → no data, skipped.
+[44/65] 2026-05-04 → no data, skipped.
+[45/65] 2026-05-05 → no data, skipped.
+[46/65] 2026-05-06 → no data, skipped.
+[47/65] 2026-05-07 → no data, skipped.
+[48/65] 2026-05-08 → no data, skipped.
+[49/65] 2026-05-09 → no data, skipped.
+[50/65] 2026-05-10 → no data, skipped.
+[51/65] 2026-05-11 → no data, skipped.
+[52/65] 2026-05-12 → no data, skipped.
+[53/65] 2026-05-13 → no data, skipped.
+[54/65] 2026-05-14 → no data, skipped.
+[55/65] 2026-05-15 → no data, skipped.
+[56/65] 2026-05-16 → no data, skipped.
+[57/65] 2026-05-17 → no data, skipped.
+[58/65] 2026-05-18 → no data, skipped.
+[59/65] 2026-05-19 → no data, skipped.
+[60/65] 2026-05-20 → no data, skipped.
+[61/65] 2026-05-21 → no data, skipped.
+[62/65] 2026-05-22 → no data, skipped.
+[63/65] 2026-05-23 → no data, skipped.
+[64/65] 2026-06-19 → 87,958 rows | 8.13 MB → 1.69 MB (4.8× compression)
+[65/65] 2026-06-20 → no data, skipped.
+
+── Done ──────────────────────────────────────────────────────────
+   Stored : 1 days
+   Skipped: 64 days (no data in ClickHouse)
+
+◇ injected env (15) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+
+── Pubmatic snapshot: 2026-06-21T06:00:01.346Z ────────────────
+
+Expected : 91 days
+In Redis : 27 days (up to date)
+To fetch : 64 days (2 forced-fresh + missing)
+
+Fetching 64 day(s) from ClickHouse…
+
+[1/64] 2026-03-23 → no data, skipped.
+[2/64] 2026-03-24 → no data, skipped.
+[3/64] 2026-03-25 → no data, skipped.
+[4/64] 2026-03-26 → no data, skipped.
+[5/64] 2026-03-27 → no data, skipped.
+[6/64] 2026-03-28 → no data, skipped.
+[7/64] 2026-03-29 → no data, skipped.
+[8/64] 2026-03-30 → no data, skipped.
+[9/64] 2026-03-31 → no data, skipped.
+[10/64] 2026-04-01 → no data, skipped.
+[11/64] 2026-04-02 → no data, skipped.
+[12/64] 2026-04-03 → no data, skipped.
+[13/64] 2026-04-04 → no data, skipped.
+[14/64] 2026-04-05 → no data, skipped.
+[15/64] 2026-04-06 → no data, skipped.
+[16/64] 2026-04-07 → no data, skipped.
+[17/64] 2026-04-08 → no data, skipped.
+[18/64] 2026-04-09 → no data, skipped.
+[19/64] 2026-04-10 → no data, skipped.
+[20/64] 2026-04-11 → no data, skipped.
+[21/64] 2026-04-12 → no data, skipped.
+[22/64] 2026-04-13 → no data, skipped.
+[23/64] 2026-04-14 → no data, skipped.
+[24/64] 2026-04-15 → no data, skipped.
+[25/64] 2026-04-16 → no data, skipped.
+[26/64] 2026-04-17 → no data, skipped.
+[27/64] 2026-04-18 → no data, skipped.
+[28/64] 2026-04-19 → no data, skipped.
+[29/64] 2026-04-20 → no data, skipped.
+[30/64] 2026-04-21 → no data, skipped.
+[31/64] 2026-04-22 → no data, skipped.
+[32/64] 2026-04-23 → no data, skipped.
+[33/64] 2026-04-24 → no data, skipped.
+[34/64] 2026-04-25 → no data, skipped.
+[35/64] 2026-04-26 → no data, skipped.
+[36/64] 2026-04-27 → no data, skipped.
+[37/64] 2026-04-28 → no data, skipped.
+[38/64] 2026-04-29 → no data, skipped.
+[39/64] 2026-04-30 → no data, skipped.
+[40/64] 2026-05-01 → no data, skipped.
+[41/64] 2026-05-02 → no data, skipped.
+[42/64] 2026-05-03 → no data, skipped.
+[43/64] 2026-05-04 → no data, skipped.
+[44/64] 2026-05-05 → no data, skipped.
+[45/64] 2026-05-06 → no data, skipped.
+[46/64] 2026-05-07 → no data, skipped.
+[47/64] 2026-05-08 → no data, skipped.
+[48/64] 2026-05-09 → no data, skipped.
+[49/64] 2026-05-10 → no data, skipped.
+[50/64] 2026-05-11 → no data, skipped.
+[51/64] 2026-05-12 → no data, skipped.
+[52/64] 2026-05-13 → no data, skipped.
+[53/64] 2026-05-14 → no data, skipped.
+[54/64] 2026-05-15 → no data, skipped.
+[55/64] 2026-05-16 → no data, skipped.
+[56/64] 2026-05-17 → no data, skipped.
+[57/64] 2026-05-18 → no data, skipped.
+[58/64] 2026-05-19 → no data, skipped.
+[59/64] 2026-05-20 → no data, skipped.
+[60/64] 2026-05-21 → no data, skipped.
+[61/64] 2026-05-22 → no data, skipped.
+[62/64] 2026-05-23 → no data, skipped.
+[63/64] 2026-06-20 → 85,834 rows | 7.94 MB → 1.65 MB (4.8× compression)
+[64/64] 2026-06-21 → no data, skipped.
+
+── Done ──────────────────────────────────────────────────────────
+   Stored : 1 days
+   Skipped: 63 days (no data in ClickHouse)
+
+◇ injected env (15) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+
+── Pubmatic snapshot: 2026-06-22T06:00:01.564Z ────────────────
+
+Expected : 91 days
+In Redis : 28 days (up to date)
+To fetch : 63 days (2 forced-fresh + missing)
+
+Fetching 63 day(s) from ClickHouse…
+
+[1/63] 2026-03-24 → no data, skipped.
+[2/63] 2026-03-25 → no data, skipped.
+[3/63] 2026-03-26 → no data, skipped.
+[4/63] 2026-03-27 → no data, skipped.
+[5/63] 2026-03-28 → no data, skipped.
+[6/63] 2026-03-29 → no data, skipped.
+[7/63] 2026-03-30 → no data, skipped.
+[8/63] 2026-03-31 → no data, skipped.
+[9/63] 2026-04-01 → no data, skipped.
+[10/63] 2026-04-02 → no data, skipped.
+[11/63] 2026-04-03 → no data, skipped.
+[12/63] 2026-04-04 → no data, skipped.
+[13/63] 2026-04-05 → no data, skipped.
+[14/63] 2026-04-06 → no data, skipped.
+[15/63] 2026-04-07 → no data, skipped.
+[16/63] 2026-04-08 → no data, skipped.
+[17/63] 2026-04-09 → no data, skipped.
+[18/63] 2026-04-10 → no data, skipped.
+[19/63] 2026-04-11 → no data, skipped.
+[20/63] 2026-04-12 → no data, skipped.
+[21/63] 2026-04-13 → no data, skipped.
+[22/63] 2026-04-14 → no data, skipped.
+[23/63] 2026-04-15 → no data, skipped.
+[24/63] 2026-04-16 → no data, skipped.
+[25/63] 2026-04-17 → no data, skipped.
+[26/63] 2026-04-18 → no data, skipped.
+[27/63] 2026-04-19 → no data, skipped.
+[28/63] 2026-04-20 → no data, skipped.
+[29/63] 2026-04-21 → no data, skipped.
+[30/63] 2026-04-22 → no data, skipped.
+[31/63] 2026-04-23 → no data, skipped.
+[32/63] 2026-04-24 → no data, skipped.
+[33/63] 2026-04-25 → no data, skipped.
+[34/63] 2026-04-26 → no data, skipped.
+[35/63] 2026-04-27 → no data, skipped.
+[36/63] 2026-04-28 → no data, skipped.
+[37/63] 2026-04-29 → no data, skipped.
+[38/63] 2026-04-30 → no data, skipped.
+[39/63] 2026-05-01 → no data, skipped.
+[40/63] 2026-05-02 → no data, skipped.
+[41/63] 2026-05-03 → no data, skipped.
+[42/63] 2026-05-04 → no data, skipped.
+[43/63] 2026-05-05 → no data, skipped.
+[44/63] 2026-05-06 → no data, skipped.
+[45/63] 2026-05-07 → no data, skipped.
+[46/63] 2026-05-08 → no data, skipped.
+[47/63] 2026-05-09 → no data, skipped.
+[48/63] 2026-05-10 → no data, skipped.
+[49/63] 2026-05-11 → no data, skipped.
+[50/63] 2026-05-12 → no data, skipped.
+[51/63] 2026-05-13 → no data, skipped.
+[52/63] 2026-05-14 → no data, skipped.
+[53/63] 2026-05-15 → no data, skipped.
+[54/63] 2026-05-16 → no data, skipped.
+[55/63] 2026-05-17 → no data, skipped.
+[56/63] 2026-05-18 → no data, skipped.
+[57/63] 2026-05-19 → no data, skipped.
+[58/63] 2026-05-20 → no data, skipped.
+[59/63] 2026-05-21 → no data, skipped.
+[60/63] 2026-05-22 → no data, skipped.
+[61/63] 2026-05-23 → no data, skipped.
+[62/63] 2026-06-21 → 82,884 rows | 7.66 MB → 1.59 MB (4.8× compression)
+[63/63] 2026-06-22 → no data, skipped.
+
+── Done ──────────────────────────────────────────────────────────
+   Stored : 1 days
+   Skipped: 62 days (no data in ClickHouse)
+
+◇ injected env (15) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+
+── Pubmatic snapshot: 2026-06-23T06:00:02.286Z ────────────────
+
+Expected : 91 days
+In Redis : 29 days (up to date)
+To fetch : 62 days (2 forced-fresh + missing)
+
+Fetching 62 day(s) from ClickHouse…
+
+[1/62] 2026-03-25 → no data, skipped.
+[2/62] 2026-03-26 → no data, skipped.
+[3/62] 2026-03-27 → no data, skipped.
+[4/62] 2026-03-28 → no data, skipped.
+[5/62] 2026-03-29 → no data, skipped.
+[6/62] 2026-03-30 → no data, skipped.
+[7/62] 2026-03-31 → no data, skipped.
+[8/62] 2026-04-01 → no data, skipped.
+[9/62] 2026-04-02 → no data, skipped.
+[10/62] 2026-04-03 → no data, skipped.
+[11/62] 2026-04-04 → no data, skipped.
+[12/62] 2026-04-05 → no data, skipped.
+[13/62] 2026-04-06 → no data, skipped.
+[14/62] 2026-04-07 → no data, skipped.
+[15/62] 2026-04-08 → no data, skipped.
+[16/62] 2026-04-09 → no data, skipped.
+[17/62] 2026-04-10 → no data, skipped.
+[18/62] 2026-04-11 → no data, skipped.
+[19/62] 2026-04-12 → no data, skipped.
+[20/62] 2026-04-13 → no data, skipped.
+[21/62] 2026-04-14 → no data, skipped.
+[22/62] 2026-04-15 → no data, skipped.
+[23/62] 2026-04-16 → no data, skipped.
+[24/62] 2026-04-17 → no data, skipped.
+[25/62] 2026-04-18 → no data, skipped.
+[26/62] 2026-04-19 → no data, skipped.
+[27/62] 2026-04-20 → no data, skipped.
+[28/62] 2026-04-21 → no data, skipped.
+[29/62] 2026-04-22 → no data, skipped.
+[30/62] 2026-04-23 → no data, skipped.
+[31/62] 2026-04-24 → no data, skipped.
+[32/62] 2026-04-25 → no data, skipped.
+[33/62] 2026-04-26 → no data, skipped.
+[34/62] 2026-04-27 → no data, skipped.
+[35/62] 2026-04-28 → no data, skipped.
+[36/62] 2026-04-29 → no data, skipped.
+[37/62] 2026-04-30 → no data, skipped.
+[38/62] 2026-05-01 → no data, skipped.
+[39/62] 2026-05-02 → no data, skipped.
+[40/62] 2026-05-03 → no data, skipped.
+[41/62] 2026-05-04 → no data, skipped.
+[42/62] 2026-05-05 → no data, skipped.
+[43/62] 2026-05-06 → no data, skipped.
+[44/62] 2026-05-07 → no data, skipped.
+[45/62] 2026-05-08 → no data, skipped.
+[46/62] 2026-05-09 → no data, skipped.
+[47/62] 2026-05-10 → no data, skipped.
+[48/62] 2026-05-11 → no data, skipped.
+[49/62] 2026-05-12 → no data, skipped.
+[50/62] 2026-05-13 → no data, skipped.
+[51/62] 2026-05-14 → no data, skipped.
+[52/62] 2026-05-15 → no data, skipped.
+[53/62] 2026-05-16 → no data, skipped.
+[54/62] 2026-05-17 → no data, skipped.
+[55/62] 2026-05-18 → no data, skipped.
+[56/62] 2026-05-19 → no data, skipped.
+[57/62] 2026-05-20 → no data, skipped.
+[58/62] 2026-05-21 → no data, skipped.
+[59/62] 2026-05-22 → no data, skipped.
+[60/62] 2026-05-23 → no data, skipped.
+[61/62] 2026-06-22 → 88,035 rows | 8.15 MB → 1.70 MB (4.8× compression)
+[62/62] 2026-06-23 → no data, skipped.
+
+── Done ──────────────────────────────────────────────────────────
+   Stored : 1 days
+   Skipped: 61 days (no data in ClickHouse)
+
+◇ injected env (15) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+
+── Pubmatic snapshot: 2026-06-24T06:00:01.584Z ────────────────
+
+Expected : 91 days
+In Redis : 30 days (up to date)
+To fetch : 61 days (2 forced-fresh + missing)
+
+Fetching 61 day(s) from ClickHouse…
+
+[1/61] 2026-03-26 → no data, skipped.
+[2/61] 2026-03-27 → no data, skipped.
+[3/61] 2026-03-28 → no data, skipped.
+[4/61] 2026-03-29 → no data, skipped.
+[5/61] 2026-03-30 → no data, skipped.
+[6/61] 2026-03-31 → no data, skipped.
+[7/61] 2026-04-01 → no data, skipped.
+[8/61] 2026-04-02 → no data, skipped.
+[9/61] 2026-04-03 → no data, skipped.
+[10/61] 2026-04-04 → no data, skipped.
+[11/61] 2026-04-05 → no data, skipped.
+[12/61] 2026-04-06 → no data, skipped.
+[13/61] 2026-04-07 → no data, skipped.
+[14/61] 2026-04-08 → no data, skipped.
+[15/61] 2026-04-09 → no data, skipped.
+[16/61] 2026-04-10 → no data, skipped.
+[17/61] 2026-04-11 → no data, skipped.
+[18/61] 2026-04-12 → no data, skipped.
+[19/61] 2026-04-13 → no data, skipped.
+[20/61] 2026-04-14 → no data, skipped.
+[21/61] 2026-04-15 → no data, skipped.
+[22/61] 2026-04-16 → no data, skipped.
+[23/61] 2026-04-17 → no data, skipped.
+[24/61] 2026-04-18 → no data, skipped.
+[25/61] 2026-04-19 → no data, skipped.
+[26/61] 2026-04-20 → no data, skipped.
+[27/61] 2026-04-21 → no data, skipped.
+[28/61] 2026-04-22 → no data, skipped.
+[29/61] 2026-04-23 → no data, skipped.
+[30/61] 2026-04-24 → no data, skipped.
+[31/61] 2026-04-25 → no data, skipped.
+[32/61] 2026-04-26 → no data, skipped.
+[33/61] 2026-04-27 → no data, skipped.
+[34/61] 2026-04-28 → no data, skipped.
+[35/61] 2026-04-29 → no data, skipped.
+[36/61] 2026-04-30 → no data, skipped.
+[37/61] 2026-05-01 → no data, skipped.
+[38/61] 2026-05-02 → no data, skipped.
+[39/61] 2026-05-03 → no data, skipped.
+[40/61] 2026-05-04 → no data, skipped.
+[41/61] 2026-05-05 → no data, skipped.
+[42/61] 2026-05-06 → no data, skipped.
+[43/61] 2026-05-07 → no data, skipped.
+[44/61] 2026-05-08 → no data, skipped.
+[45/61] 2026-05-09 → no data, skipped.
+[46/61] 2026-05-10 → no data, skipped.
+[47/61] 2026-05-11 → no data, skipped.
+[48/61] 2026-05-12 → no data, skipped.
+[49/61] 2026-05-13 → no data, skipped.
+[50/61] 2026-05-14 → no data, skipped.
+[51/61] 2026-05-15 → no data, skipped.
+[52/61] 2026-05-16 → no data, skipped.
+[53/61] 2026-05-17 → no data, skipped.
+[54/61] 2026-05-18 → no data, skipped.
+[55/61] 2026-05-19 → no data, skipped.
+[56/61] 2026-05-20 → no data, skipped.
+[57/61] 2026-05-21 → no data, skipped.
+[58/61] 2026-05-22 → no data, skipped.
+[59/61] 2026-05-23 → no data, skipped.
+[60/61] 2026-06-23 → 92,714 rows | 8.58 MB → 1.79 MB (4.8× compression)
+[61/61] 2026-06-24 → no data, skipped.
+
+── Done ──────────────────────────────────────────────────────────
+   Stored : 1 days
+   Skipped: 60 days (no data in ClickHouse)
+
+◇ injected env (15) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+
+── Pubmatic snapshot: 2026-06-25T06:00:01.442Z ────────────────
+
+Expected : 91 days
+In Redis : 31 days (up to date)
+To fetch : 60 days (2 forced-fresh + missing)
+
+Fetching 60 day(s) from ClickHouse…
+
+[1/60] 2026-03-27 → no data, skipped.
+[2/60] 2026-03-28 → no data, skipped.
+[3/60] 2026-03-29 → no data, skipped.
+[4/60] 2026-03-30 → no data, skipped.
+[5/60] 2026-03-31 → no data, skipped.
+[6/60] 2026-04-01 → no data, skipped.
+[7/60] 2026-04-02 → no data, skipped.
+[8/60] 2026-04-03 → no data, skipped.
+[9/60] 2026-04-04 → no data, skipped.
+[10/60] 2026-04-05 → no data, skipped.
+[11/60] 2026-04-06 → no data, skipped.
+[12/60] 2026-04-07 → no data, skipped.
+[13/60] 2026-04-08 → no data, skipped.
+[14/60] 2026-04-09 → no data, skipped.
+[15/60] 2026-04-10 → no data, skipped.
+[16/60] 2026-04-11 → no data, skipped.
+[17/60] 2026-04-12 → no data, skipped.
+[18/60] 2026-04-13 → no data, skipped.
+[19/60] 2026-04-14 → no data, skipped.
+[20/60] 2026-04-15 → no data, skipped.
+[21/60] 2026-04-16 → no data, skipped.
+[22/60] 2026-04-17 → no data, skipped.
+[23/60] 2026-04-18 → no data, skipped.
+[24/60] 2026-04-19 → no data, skipped.
+[25/60] 2026-04-20 → no data, skipped.
+[26/60] 2026-04-21 → no data, skipped.
+[27/60] 2026-04-22 → no data, skipped.
+[28/60] 2026-04-23 → no data, skipped.
+[29/60] 2026-04-24 → no data, skipped.
+[30/60] 2026-04-25 → no data, skipped.
+[31/60] 2026-04-26 → no data, skipped.
+[32/60] 2026-04-27 → no data, skipped.
+[33/60] 2026-04-28 → no data, skipped.
+[34/60] 2026-04-29 → no data, skipped.
+[35/60] 2026-04-30 → no data, skipped.
+[36/60] 2026-05-01 → no data, skipped.
+[37/60] 2026-05-02 → no data, skipped.
+[38/60] 2026-05-03 → no data, skipped.
+[39/60] 2026-05-04 → no data, skipped.
+[40/60] 2026-05-05 → no data, skipped.
+[41/60] 2026-05-06 → no data, skipped.
+[42/60] 2026-05-07 → no data, skipped.
+[43/60] 2026-05-08 → no data, skipped.
+[44/60] 2026-05-09 → no data, skipped.
+[45/60] 2026-05-10 → no data, skipped.
+[46/60] 2026-05-11 → no data, skipped.
+[47/60] 2026-05-12 → no data, skipped.
+[48/60] 2026-05-13 → no data, skipped.
+[49/60] 2026-05-14 → no data, skipped.
+[50/60] 2026-05-15 → no data, skipped.
+[51/60] 2026-05-16 → no data, skipped.
+[52/60] 2026-05-17 → no data, skipped.
+[53/60] 2026-05-18 → no data, skipped.
+[54/60] 2026-05-19 → no data, skipped.
+[55/60] 2026-05-20 → no data, skipped.
+[56/60] 2026-05-21 → no data, skipped.
+[57/60] 2026-05-22 → no data, skipped.
+[58/60] 2026-05-23 → no data, skipped.
+[59/60] 2026-06-24 → 92,220 rows | 8.54 MB → 1.78 MB (4.8× compression)
+[60/60] 2026-06-25 → no data – cleared stale Redis key.
+
+── Done ──────────────────────────────────────────────────────────
+   Stored : 1 days
+   Skipped: 59 days (no data in ClickHouse)
+
+◇ injected env (15) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+── Pubmatic snapshot: 2026-06-26T05:00:02.278Z ────────────────
+
+Expected : 91 days
+In Redis : 32 days (up to date)
+To fetch : 59 days (2 forced-fresh + missing)
+
+Fetching 59 day(s) from ClickHouse…
+
+[1/59] 2026-03-28 → no data, skipped.
+[2/59] 2026-03-29 → no data, skipped.
+[3/59] 2026-03-30 → no data, skipped.
+[4/59] 2026-03-31 → no data, skipped.
+[5/59] 2026-04-01 → no data, skipped.
+[6/59] 2026-04-02 → no data, skipped.
+[7/59] 2026-04-03 → no data, skipped.
+[8/59] 2026-04-04 → no data, skipped.
+[9/59] 2026-04-05 → no data, skipped.
+[10/59] 2026-04-06 → no data, skipped.
+[11/59] 2026-04-07 → no data, skipped.
+[12/59] 2026-04-08 → no data, skipped.
+[13/59] 2026-04-09 → no data, skipped.
+[14/59] 2026-04-10 → no data, skipped.
+[15/59] 2026-04-11 → no data, skipped.
+[16/59] 2026-04-12 → no data, skipped.
+[17/59] 2026-04-13 → no data, skipped.
+[18/59] 2026-04-14 → no data, skipped.
+[19/59] 2026-04-15 → no data, skipped.
+[20/59] 2026-04-16 → no data, skipped.
+[21/59] 2026-04-17 → no data, skipped.
+[22/59] 2026-04-18 → no data, skipped.
+[23/59] 2026-04-19 → no data, skipped.
+[24/59] 2026-04-20 → no data, skipped.
+[25/59] 2026-04-21 → no data, skipped.
+[26/59] 2026-04-22 → no data, skipped.
+[27/59] 2026-04-23 → no data, skipped.
+[28/59] 2026-04-24 → no data, skipped.
+[29/59] 2026-04-25 → no data, skipped.
+[30/59] 2026-04-26 → no data, skipped.
+[31/59] 2026-04-27 → no data, skipped.
+[32/59] 2026-04-28 → no data, skipped.
+[33/59] 2026-04-29 → no data, skipped.
+[34/59] 2026-04-30 → no data, skipped.
+[35/59] 2026-05-01 → no data, skipped.
+[36/59] 2026-05-02 → no data, skipped.
+[37/59] 2026-05-03 → no data, skipped.
+[38/59] 2026-05-04 → no data, skipped.
+[39/59] 2026-05-05 → no data, skipped.
+[40/59] 2026-05-06 → no data, skipped.
+[41/59] 2026-05-07 → no data, skipped.
+[42/59] 2026-05-08 → no data, skipped.
+[43/59] 2026-05-09 → no data, skipped.
+[44/59] 2026-05-10 → no data, skipped.
+[45/59] 2026-05-11 → no data, skipped.
+[46/59] 2026-05-12 → no data, skipped.
+[47/59] 2026-05-13 → no data, skipped.
+[48/59] 2026-05-14 → no data, skipped.
+[49/59] 2026-05-15 → no data, skipped.
+[50/59] 2026-05-16 → no data, skipped.
+[51/59] 2026-05-17 → no data, skipped.
+[52/59] 2026-05-18 → no data, skipped.
+[53/59] 2026-05-19 → no data, skipped.
+[54/59] 2026-05-20 → no data, skipped.
+[55/59] 2026-05-21 → no data, skipped.
+[56/59] 2026-05-22 → no data, skipped.
+[57/59] 2026-05-23 → no data, skipped.
+[58/59] 2026-06-25 → 92,464 rows | 8.56 MB → 1.79 MB (4.8× compression)
+[59/59] 2026-06-26 → no data – cleared stale Redis key.
+
+── Done ──────────────────────────────────────────────────────────
+   Stored : 1 days
+   Skipped: 58 days (no data in ClickHouse)
+
+◇ injected env (15) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+── Pubmatic snapshot: 2026-06-27T05:00:01.302Z ────────────────
+
+Expected : 91 days
+In Redis : 33 days (up to date)
+To fetch : 58 days (2 forced-fresh + missing)
+
+Fetching 58 day(s) from ClickHouse…
+
+[1/58] 2026-03-29 → no data, skipped.
+[2/58] 2026-03-30 → no data, skipped.
+[3/58] 2026-03-31 → no data, skipped.
+[4/58] 2026-04-01 → no data, skipped.
+[5/58] 2026-04-02 → no data, skipped.
+[6/58] 2026-04-03 → no data, skipped.
+[7/58] 2026-04-04 → no data, skipped.
+[8/58] 2026-04-05 → no data, skipped.
+[9/58] 2026-04-06 → no data, skipped.
+[10/58] 2026-04-07 → no data, skipped.
+[11/58] 2026-04-08 → no data, skipped.
+[12/58] 2026-04-09 → no data, skipped.
+[13/58] 2026-04-10 → no data, skipped.
+[14/58] 2026-04-11 → no data, skipped.
+[15/58] 2026-04-12 → no data, skipped.
+[16/58] 2026-04-13 → no data, skipped.
+[17/58] 2026-04-14 → no data, skipped.
+[18/58] 2026-04-15 → no data, skipped.
+[19/58] 2026-04-16 → no data, skipped.
+[20/58] 2026-04-17 → no data, skipped.
+[21/58] 2026-04-18 → no data, skipped.
+[22/58] 2026-04-19 → no data, skipped.
+[23/58] 2026-04-20 → no data, skipped.
+[24/58] 2026-04-21 → no data, skipped.
+[25/58] 2026-04-22 → no data, skipped.
+[26/58] 2026-04-23 → no data, skipped.
+[27/58] 2026-04-24 → no data, skipped.
+[28/58] 2026-04-25 → no data, skipped.
+[29/58] 2026-04-26 → no data, skipped.
+[30/58] 2026-04-27 → no data, skipped.
+[31/58] 2026-04-28 → no data, skipped.
+[32/58] 2026-04-29 → no data, skipped.
+[33/58] 2026-04-30 → no data, skipped.
+[34/58] 2026-05-01 → no data, skipped.
+[35/58] 2026-05-02 → no data, skipped.
+[36/58] 2026-05-03 → no data, skipped.
+[37/58] 2026-05-04 → no data, skipped.
+[38/58] 2026-05-05 → no data, skipped.
+[39/58] 2026-05-06 → no data, skipped.
+[40/58] 2026-05-07 → no data, skipped.
+[41/58] 2026-05-08 → no data, skipped.
+[42/58] 2026-05-09 → no data, skipped.
+[43/58] 2026-05-10 → no data, skipped.
+[44/58] 2026-05-11 → no data, skipped.
+[45/58] 2026-05-12 → no data, skipped.
+[46/58] 2026-05-13 → no data, skipped.
+[47/58] 2026-05-14 → no data, skipped.
+[48/58] 2026-05-15 → no data, skipped.
+[49/58] 2026-05-16 → no data, skipped.
+[50/58] 2026-05-17 → no data, skipped.
+[51/58] 2026-05-18 → no data, skipped.
+[52/58] 2026-05-19 → no data, skipped.
+[53/58] 2026-05-20 → no data, skipped.
+[54/58] 2026-05-21 → no data, skipped.
+[55/58] 2026-05-22 → no data, skipped.
+[56/58] 2026-05-23 → no data, skipped.
+[57/58] 2026-06-26 → 92,546 rows | 8.57 MB → 1.79 MB (4.8× compression)
+[58/58] 2026-06-27 → no data – cleared stale Redis key.
+
+── Done ──────────────────────────────────────────────────────────
+   Stored : 1 days
+   Skipped: 57 days (no data in ClickHouse)
+
+◇ injected env (15) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+
+── Pubmatic snapshot: 2026-06-28T05:00:01.706Z ────────────────
+
+Expected : 91 days
+In Redis : 34 days (up to date)
+To fetch : 57 days (2 forced-fresh + missing)
+
+Fetching 57 day(s) from ClickHouse…
+
+[1/57] 2026-03-30 → no data, skipped.
+[2/57] 2026-03-31 → no data, skipped.
+[3/57] 2026-04-01 → no data, skipped.
+[4/57] 2026-04-02 → no data, skipped.
+[5/57] 2026-04-03 → no data, skipped.
+[6/57] 2026-04-04 → no data, skipped.
+[7/57] 2026-04-05 → no data, skipped.
+[8/57] 2026-04-06 → no data, skipped.
+[9/57] 2026-04-07 → no data, skipped.
+[10/57] 2026-04-08 → no data, skipped.
+[11/57] 2026-04-09 → no data, skipped.
+[12/57] 2026-04-10 → no data, skipped.
+[13/57] 2026-04-11 → no data, skipped.
+[14/57] 2026-04-12 → no data, skipped.
+[15/57] 2026-04-13 → no data, skipped.
+[16/57] 2026-04-14 → no data, skipped.
+[17/57] 2026-04-15 → no data, skipped.
+[18/57] 2026-04-16 → no data, skipped.
+[19/57] 2026-04-17 → no data, skipped.
+[20/57] 2026-04-18 → no data, skipped.
+[21/57] 2026-04-19 → no data, skipped.
+[22/57] 2026-04-20 → no data, skipped.
+[23/57] 2026-04-21 → no data, skipped.
+[24/57] 2026-04-22 → no data, skipped.
+[25/57] 2026-04-23 → no data, skipped.
+[26/57] 2026-04-24 → no data, skipped.
+[27/57] 2026-04-25 → no data, skipped.
+[28/57] 2026-04-26 → no data, skipped.
+[29/57] 2026-04-27 → no data, skipped.
+[30/57] 2026-04-28 → no data, skipped.
+[31/57] 2026-04-29 → no data, skipped.
+[32/57] 2026-04-30 → no data, skipped.
+[33/57] 2026-05-01 → no data, skipped.
+[34/57] 2026-05-02 → no data, skipped.
+[35/57] 2026-05-03 → no data, skipped.
+[36/57] 2026-05-04 → no data, skipped.
+[37/57] 2026-05-05 → no data, skipped.
+[38/57] 2026-05-06 → no data, skipped.
+[39/57] 2026-05-07 → no data, skipped.
+[40/57] 2026-05-08 → no data, skipped.
+[41/57] 2026-05-09 → no data, skipped.
+[42/57] 2026-05-10 → no data, skipped.
+[43/57] 2026-05-11 → no data, skipped.
+[44/57] 2026-05-12 → no data, skipped.
+[45/57] 2026-05-13 → no data, skipped.
+[46/57] 2026-05-14 → no data, skipped.
+[47/57] 2026-05-15 → no data, skipped.
+[48/57] 2026-05-16 → no data, skipped.
+[49/57] 2026-05-17 → no data, skipped.
+[50/57] 2026-05-18 → no data, skipped.
+[51/57] 2026-05-19 → no data, skipped.
+[52/57] 2026-05-20 → no data, skipped.
+[53/57] 2026-05-21 → no data, skipped.
+[54/57] 2026-05-22 → no data, skipped.
+[55/57] 2026-05-23 → no data, skipped.
+[56/57] 2026-06-27 → 89,941 rows | 8.33 MB → 1.74 MB (4.8× compression)
+[57/57] 2026-06-28 → no data – cleared stale Redis key.
+
+── Done ──────────────────────────────────────────────────────────
+   Stored : 1 days
+   Skipped: 56 days (no data in ClickHouse)
+
+◇ injected env (15) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+── Pubmatic snapshot: 2026-06-29T05:00:01.340Z ────────────────
+
+Expected : 91 days
+In Redis : 35 days (up to date)
+To fetch : 56 days (2 forced-fresh + missing)
+
+Fetching 56 day(s) from ClickHouse…
+
+[1/56] 2026-03-31 → no data, skipped.
+[2/56] 2026-04-01 → no data, skipped.
+[3/56] 2026-04-02 → no data, skipped.
+[4/56] 2026-04-03 → no data, skipped.
+[5/56] 2026-04-04 → no data, skipped.
+[6/56] 2026-04-05 → no data, skipped.
+[7/56] 2026-04-06 → no data, skipped.
+[8/56] 2026-04-07 → no data, skipped.
+[9/56] 2026-04-08 → no data, skipped.
+[10/56] 2026-04-09 → no data, skipped.
+[11/56] 2026-04-10 → no data, skipped.
+[12/56] 2026-04-11 → no data, skipped.
+[13/56] 2026-04-12 → no data, skipped.
+[14/56] 2026-04-13 → no data, skipped.
+[15/56] 2026-04-14 → no data, skipped.
+[16/56] 2026-04-15 → no data, skipped.
+[17/56] 2026-04-16 → no data, skipped.
+[18/56] 2026-04-17 → no data, skipped.
+[19/56] 2026-04-18 → no data, skipped.
+[20/56] 2026-04-19 → no data, skipped.
+[21/56] 2026-04-20 → no data, skipped.
+[22/56] 2026-04-21 → no data, skipped.
+[23/56] 2026-04-22 → no data, skipped.
+[24/56] 2026-04-23 → no data, skipped.
+[25/56] 2026-04-24 → no data, skipped.
+[26/56] 2026-04-25 → no data, skipped.
+[27/56] 2026-04-26 → no data, skipped.
+[28/56] 2026-04-27 → no data, skipped.
+[29/56] 2026-04-28 → no data, skipped.
+[30/56] 2026-04-29 → no data, skipped.
+[31/56] 2026-04-30 → no data, skipped.
+[32/56] 2026-05-01 → no data, skipped.
+[33/56] 2026-05-02 → no data, skipped.
+[34/56] 2026-05-03 → no data, skipped.
+[35/56] 2026-05-04 → no data, skipped.
+[36/56] 2026-05-05 → no data, skipped.
+[37/56] 2026-05-06 → no data, skipped.
+[38/56] 2026-05-07 → no data, skipped.
+[39/56] 2026-05-08 → no data, skipped.
+[40/56] 2026-05-09 → no data, skipped.
+[41/56] 2026-05-10 → no data, skipped.
+[42/56] 2026-05-11 → no data, skipped.
+[43/56] 2026-05-12 → no data, skipped.
+[44/56] 2026-05-13 → no data, skipped.
+[45/56] 2026-05-14 → no data, skipped.
+[46/56] 2026-05-15 → no data, skipped.
+[47/56] 2026-05-16 → no data, skipped.
+[48/56] 2026-05-17 → no data, skipped.
+[49/56] 2026-05-18 → no data, skipped.
+[50/56] 2026-05-19 → no data, skipped.
+[51/56] 2026-05-20 → no data, skipped.
+[52/56] 2026-05-21 → no data, skipped.
+[53/56] 2026-05-22 → no data, skipped.
+[54/56] 2026-05-23 → no data, skipped.
+[55/56] 2026-06-28 → 91,395 rows | 8.46 MB → 1.76 MB (4.8× compression)
+[56/56] 2026-06-29 → no data – cleared stale Redis key.
+
+── Done ──────────────────────────────────────────────────────────
+   Stored : 1 days
+   Skipped: 55 days (no data in ClickHouse)
+
+◇ injected env (15) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+── Pubmatic snapshot: 2026-06-30T05:00:02.313Z ────────────────
+
+Expected : 91 days
+In Redis : 36 days (up to date)
+To fetch : 55 days (2 forced-fresh + missing)
+
+Fetching 55 day(s) from ClickHouse…
+
+[1/55] 2026-04-01 → no data, skipped.
+[2/55] 2026-04-02 → no data, skipped.
+[3/55] 2026-04-03 → no data, skipped.
+[4/55] 2026-04-04 → no data, skipped.
+[5/55] 2026-04-05 → no data, skipped.
+[6/55] 2026-04-06 → no data, skipped.
+[7/55] 2026-04-07 → no data, skipped.
+[8/55] 2026-04-08 → no data, skipped.
+[9/55] 2026-04-09 → no data, skipped.
+[10/55] 2026-04-10 → no data, skipped.
+[11/55] 2026-04-11 → no data, skipped.
+[12/55] 2026-04-12 → no data, skipped.
+[13/55] 2026-04-13 → no data, skipped.
+[14/55] 2026-04-14 → no data, skipped.
+[15/55] 2026-04-15 → no data, skipped.
+[16/55] 2026-04-16 → no data, skipped.
+[17/55] 2026-04-17 → no data, skipped.
+[18/55] 2026-04-18 → no data, skipped.
+[19/55] 2026-04-19 → no data, skipped.
+[20/55] 2026-04-20 → no data, skipped.
+[21/55] 2026-04-21 → no data, skipped.
+[22/55] 2026-04-22 → no data, skipped.
+[23/55] 2026-04-23 → no data, skipped.
+[24/55] 2026-04-24 → no data, skipped.
+[25/55] 2026-04-25 → no data, skipped.
+[26/55] 2026-04-26 → no data, skipped.
+[27/55] 2026-04-27 → no data, skipped.
+[28/55] 2026-04-28 → no data, skipped.
+[29/55] 2026-04-29 → no data, skipped.
+[30/55] 2026-04-30 → no data, skipped.
+[31/55] 2026-05-01 → no data, skipped.
+[32/55] 2026-05-02 → no data, skipped.
+[33/55] 2026-05-03 → no data, skipped.
+[34/55] 2026-05-04 → no data, skipped.
+[35/55] 2026-05-05 → no data, skipped.
+[36/55] 2026-05-06 → no data, skipped.
+[37/55] 2026-05-07 → no data, skipped.
+[38/55] 2026-05-08 → no data, skipped.
+[39/55] 2026-05-09 → no data, skipped.
+[40/55] 2026-05-10 → no data, skipped.
+[41/55] 2026-05-11 → no data, skipped.
+[42/55] 2026-05-12 → no data, skipped.
+[43/55] 2026-05-13 → no data, skipped.
+[44/55] 2026-05-14 → no data, skipped.
+[45/55] 2026-05-15 → no data, skipped.
+[46/55] 2026-05-16 → no data, skipped.
+[47/55] 2026-05-17 → no data, skipped.
+[48/55] 2026-05-18 → no data, skipped.
+[49/55] 2026-05-19 → no data, skipped.
+[50/55] 2026-05-20 → no data, skipped.
+[51/55] 2026-05-21 → no data, skipped.
+[52/55] 2026-05-22 → no data, skipped.
+[53/55] 2026-05-23 → no data, skipped.
+[54/55] 2026-06-29 → 96,346 rows | 8.93 MB → 1.87 MB (4.8× compression)
+[55/55] 2026-06-30 → no data – cleared stale Redis key.
+
+── Done ──────────────────────────────────────────────────────────
+   Stored : 1 days
+   Skipped: 54 days (no data in ClickHouse)
+
+◇ injected env (15) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+── Pubmatic snapshot: 2026-07-01T05:00:01.777Z ────────────────
+
+Expected : 91 days
+In Redis : 37 days (up to date)
+To fetch : 54 days (2 forced-fresh + missing)
+
+Fetching 54 day(s) from ClickHouse…
+
+[1/54] 2026-04-02 → no data, skipped.
+[2/54] 2026-04-03 → no data, skipped.
+[3/54] 2026-04-04 → no data, skipped.
+[4/54] 2026-04-05 → no data, skipped.
+[5/54] 2026-04-06 → no data, skipped.
+[6/54] 2026-04-07 → no data, skipped.
+[7/54] 2026-04-08 → no data, skipped.
+[8/54] 2026-04-09 → no data, skipped.
+[9/54] 2026-04-10 → no data, skipped.
+[10/54] 2026-04-11 → no data, skipped.
+[11/54] 2026-04-12 → no data, skipped.
+[12/54] 2026-04-13 → no data, skipped.
+[13/54] 2026-04-14 → no data, skipped.
+[14/54] 2026-04-15 → no data, skipped.
+[15/54] 2026-04-16 → no data, skipped.
+[16/54] 2026-04-17 → no data, skipped.
+[17/54] 2026-04-18 → no data, skipped.
+[18/54] 2026-04-19 → no data, skipped.
+[19/54] 2026-04-20 → no data, skipped.
+[20/54] 2026-04-21 → no data, skipped.
+[21/54] 2026-04-22 → no data, skipped.
+[22/54] 2026-04-23 → no data, skipped.
+[23/54] 2026-04-24 → no data, skipped.
+[24/54] 2026-04-25 → no data, skipped.
+[25/54] 2026-04-26 → no data, skipped.
+[26/54] 2026-04-27 → no data, skipped.
+[27/54] 2026-04-28 → no data, skipped.
+[28/54] 2026-04-29 → no data, skipped.
+[29/54] 2026-04-30 → no data, skipped.
+[30/54] 2026-05-01 → no data, skipped.
+[31/54] 2026-05-02 → no data, skipped.
+[32/54] 2026-05-03 → no data, skipped.
+[33/54] 2026-05-04 → no data, skipped.
+[34/54] 2026-05-05 → no data, skipped.
+[35/54] 2026-05-06 → no data, skipped.
+[36/54] 2026-05-07 → no data, skipped.
+[37/54] 2026-05-08 → no data, skipped.
+[38/54] 2026-05-09 → no data, skipped.
+[39/54] 2026-05-10 → no data, skipped.
+[40/54] 2026-05-11 → no data, skipped.
+[41/54] 2026-05-12 → no data, skipped.
+[42/54] 2026-05-13 → no data, skipped.
+[43/54] 2026-05-14 → no data, skipped.
+[44/54] 2026-05-15 → no data, skipped.
+[45/54] 2026-05-16 → no data, skipped.
+[46/54] 2026-05-17 → no data, skipped.
+[47/54] 2026-05-18 → no data, skipped.
+[48/54] 2026-05-19 → no data, skipped.
+[49/54] 2026-05-20 → no data, skipped.
+[50/54] 2026-05-21 → no data, skipped.
+[51/54] 2026-05-22 → no data, skipped.
+[52/54] 2026-05-23 → no data, skipped.
+[53/54] 2026-06-30 → 111,589 rows | 10.43 MB → 2.22 MB (4.7× compression)
+[54/54] 2026-07-01 → no data – cleared stale Redis key.
+
+── Done ──────────────────────────────────────────────────────────
+   Stored : 1 days
+   Skipped: 53 days (no data in ClickHouse)
+
+◇ injected env (15) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+
+── Pubmatic snapshot: 2026-07-02T05:00:01.729Z ────────────────
+
+Expected : 91 days
+In Redis : 38 days (up to date)
+To fetch : 53 days (2 forced-fresh + missing)
+
+Fetching 53 day(s) from ClickHouse…
+
+[1/53] 2026-04-03 → no data, skipped.
+[2/53] 2026-04-04 → no data, skipped.
+[3/53] 2026-04-05 → no data, skipped.
+[4/53] 2026-04-06 → no data, skipped.
+[5/53] 2026-04-07 → no data, skipped.
+[6/53] 2026-04-08 → no data, skipped.
+[7/53] 2026-04-09 → no data, skipped.
+[8/53] 2026-04-10 → no data, skipped.
+[9/53] 2026-04-11 → no data, skipped.
+[10/53] 2026-04-12 → no data, skipped.
+[11/53] 2026-04-13 → no data, skipped.
+[12/53] 2026-04-14 → no data, skipped.
+[13/53] 2026-04-15 → no data, skipped.
+[14/53] 2026-04-16 → no data, skipped.
+[15/53] 2026-04-17 → no data, skipped.
+[16/53] 2026-04-18 → no data, skipped.
+[17/53] 2026-04-19 → no data, skipped.
+[18/53] 2026-04-20 → no data, skipped.
+[19/53] 2026-04-21 → no data, skipped.
+[20/53] 2026-04-22 → no data, skipped.
+[21/53] 2026-04-23 → no data, skipped.
+[22/53] 2026-04-24 → no data, skipped.
+[23/53] 2026-04-25 → no data, skipped.
+[24/53] 2026-04-26 → no data, skipped.
+[25/53] 2026-04-27 → no data, skipped.
+[26/53] 2026-04-28 → no data, skipped.
+[27/53] 2026-04-29 → no data, skipped.
+[28/53] 2026-04-30 → no data, skipped.
+[29/53] 2026-05-01 → no data, skipped.
+[30/53] 2026-05-02 → no data, skipped.
+[31/53] 2026-05-03 → no data, skipped.
+[32/53] 2026-05-04 → no data, skipped.
+[33/53] 2026-05-05 → no data, skipped.
+[34/53] 2026-05-06 → no data, skipped.
+[35/53] 2026-05-07 → no data, skipped.
+[36/53] 2026-05-08 → no data, skipped.
+[37/53] 2026-05-09 → no data, skipped.
+[38/53] 2026-05-10 → no data, skipped.
+[39/53] 2026-05-11 → no data, skipped.
+[40/53] 2026-05-12 → no data, skipped.
+[41/53] 2026-05-13 → no data, skipped.
+[42/53] 2026-05-14 → no data, skipped.
+[43/53] 2026-05-15 → no data, skipped.
+[44/53] 2026-05-16 → no data, skipped.
+[45/53] 2026-05-17 → no data, skipped.
+[46/53] 2026-05-18 → no data, skipped.
+[47/53] 2026-05-19 → no data, skipped.
+[48/53] 2026-05-20 → no data, skipped.
+[49/53] 2026-05-21 → no data, skipped.
+[50/53] 2026-05-22 → no data, skipped.
+[51/53] 2026-05-23 → no data, skipped.
+[52/53] 2026-07-01 → 106,329 rows | 9.93 MB → 2.11 MB (4.7× compression)
+[53/53] 2026-07-02 → no data – cleared stale Redis key.
+
+── Done ──────────────────────────────────────────────────────────
+   Stored : 1 days
+   Skipped: 52 days (no data in ClickHouse)
+
+◇ injected env (15) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+── Pubmatic snapshot: 2026-07-03T05:00:01.407Z ────────────────
+
+Expected : 91 days
+In Redis : 39 days (up to date)
+To fetch : 52 days (2 forced-fresh + missing)
+
+Fetching 52 day(s) from ClickHouse…
+
+[1/52] 2026-04-04 → no data, skipped.
+[2/52] 2026-04-05 → no data, skipped.
+[3/52] 2026-04-06 → no data, skipped.
+[4/52] 2026-04-07 → no data, skipped.
+[5/52] 2026-04-08 → no data, skipped.
+[6/52] 2026-04-09 → no data, skipped.
+[7/52] 2026-04-10 → no data, skipped.
+[8/52] 2026-04-11 → no data, skipped.
+[9/52] 2026-04-12 → no data, skipped.
+[10/52] 2026-04-13 → no data, skipped.
+[11/52] 2026-04-14 → no data, skipped.
+[12/52] 2026-04-15 → no data, skipped.
+[13/52] 2026-04-16 → no data, skipped.
+[14/52] 2026-04-17 → no data, skipped.
+[15/52] 2026-04-18 → no data, skipped.
+[16/52] 2026-04-19 → no data, skipped.
+[17/52] 2026-04-20 → no data, skipped.
+[18/52] 2026-04-21 → no data, skipped.
+[19/52] 2026-04-22 → no data, skipped.
+[20/52] 2026-04-23 → no data, skipped.
+[21/52] 2026-04-24 → no data, skipped.
+[22/52] 2026-04-25 → no data, skipped.
+[23/52] 2026-04-26 → no data, skipped.
+[24/52] 2026-04-27 → no data, skipped.
+[25/52] 2026-04-28 → no data, skipped.
+[26/52] 2026-04-29 → no data, skipped.
+[27/52] 2026-04-30 → no data, skipped.
+[28/52] 2026-05-01 → no data, skipped.
+[29/52] 2026-05-02 → no data, skipped.
+[30/52] 2026-05-03 → no data, skipped.
+[31/52] 2026-05-04 → no data, skipped.
+[32/52] 2026-05-05 → no data, skipped.
+[33/52] 2026-05-06 → no data, skipped.
+[34/52] 2026-05-07 → no data, skipped.
+[35/52] 2026-05-08 → no data, skipped.
+[36/52] 2026-05-09 → no data, skipped.
+[37/52] 2026-05-10 → no data, skipped.
+[38/52] 2026-05-11 → no data, skipped.
+[39/52] 2026-05-12 → no data, skipped.
+[40/52] 2026-05-13 → no data, skipped.
+[41/52] 2026-05-14 → no data, skipped.
+[42/52] 2026-05-15 → no data, skipped.
+[43/52] 2026-05-16 → no data, skipped.
+[44/52] 2026-05-17 → no data, skipped.
+[45/52] 2026-05-18 → no data, skipped.
+[46/52] 2026-05-19 → no data, skipped.
+[47/52] 2026-05-20 → no data, skipped.
+[48/52] 2026-05-21 → no data, skipped.
+[49/52] 2026-05-22 → no data, skipped.
+[50/52] 2026-05-23 → no data, skipped.
+[51/52] 2026-07-02 → 104,909 rows | 9.80 MB → 2.09 MB (4.7× compression)
+[52/52] 2026-07-03 → no data – cleared stale Redis key.
+
+── Done ──────────────────────────────────────────────────────────
+   Stored : 1 days
+   Skipped: 51 days (no data in ClickHouse)
+
+◇ injected env (15) from .env // tip: ⌘ override existing { override: true }
+
+── Pubmatic snapshot: 2026-07-04T05:00:01.504Z ────────────────
+
+Expected : 91 days
+In Redis : 40 days (up to date)
+To fetch : 51 days (2 forced-fresh + missing)
+
+Fetching 51 day(s) from ClickHouse…
+
+[1/51] 2026-04-05 → no data, skipped.
+[2/51] 2026-04-06 → no data, skipped.
+[3/51] 2026-04-07 → no data, skipped.
+[4/51] 2026-04-08 → no data, skipped.
+[5/51] 2026-04-09 → no data, skipped.
+[6/51] 2026-04-10 → no data, skipped.
+[7/51] 2026-04-11 → no data, skipped.
+[8/51] 2026-04-12 → no data, skipped.
+[9/51] 2026-04-13 → no data, skipped.
+[10/51] 2026-04-14 → no data, skipped.
+[11/51] 2026-04-15 → no data, skipped.
+[12/51] 2026-04-16 → no data, skipped.
+[13/51] 2026-04-17 → no data, skipped.
+[14/51] 2026-04-18 → no data, skipped.
+[15/51] 2026-04-19 → no data, skipped.
+[16/51] 2026-04-20 → no data, skipped.
+[17/51] 2026-04-21 → no data, skipped.
+[18/51] 2026-04-22 → no data, skipped.
+[19/51] 2026-04-23 → no data, skipped.
+[20/51] 2026-04-24 → no data, skipped.
+[21/51] 2026-04-25 → no data, skipped.
+[22/51] 2026-04-26 → no data, skipped.
+[23/51] 2026-04-27 → no data, skipped.
+[24/51] 2026-04-28 → no data, skipped.
+[25/51] 2026-04-29 → no data, skipped.
+[26/51] 2026-04-30 → no data, skipped.
+[27/51] 2026-05-01 → no data, skipped.
+[28/51] 2026-05-02 → no data, skipped.
+[29/51] 2026-05-03 → no data, skipped.
+[30/51] 2026-05-04 → no data, skipped.
+[31/51] 2026-05-05 → no data, skipped.
+[32/51] 2026-05-06 → no data, skipped.
+[33/51] 2026-05-07 → no data, skipped.
+[34/51] 2026-05-08 → no data, skipped.
+[35/51] 2026-05-09 → no data, skipped.
+[36/51] 2026-05-10 → no data, skipped.
+[37/51] 2026-05-11 → no data, skipped.
+[38/51] 2026-05-12 → no data, skipped.
+[39/51] 2026-05-13 → no data, skipped.
+[40/51] 2026-05-14 → no data, skipped.
+[41/51] 2026-05-15 → no data, skipped.
+[42/51] 2026-05-16 → no data, skipped.
+[43/51] 2026-05-17 → no data, skipped.
+[44/51] 2026-05-18 → no data, skipped.
+[45/51] 2026-05-19 → no data, skipped.
+[46/51] 2026-05-20 → no data, skipped.
+[47/51] 2026-05-21 → no data, skipped.
+[48/51] 2026-05-22 → no data, skipped.
+[49/51] 2026-05-23 → no data, skipped.
+[50/51] 2026-07-03 → 105,922 rows | 9.88 MB → 2.10 MB (4.7× compression)
+[51/51] 2026-07-04 → no data – cleared stale Redis key.
+
+── Done ──────────────────────────────────────────────────────────
+   Stored : 1 days
+   Skipped: 50 days (no data in ClickHouse)
+
+◇ injected env (15) from .env // tip: ⌘ enable debugging { debug: true }
+
+── Pubmatic snapshot: 2026-07-05T05:00:02.085Z ────────────────
+
+Expected : 91 days
+In Redis : 41 days (up to date)
+To fetch : 50 days (2 forced-fresh + missing)
+
+Fetching 50 day(s) from ClickHouse…
+
+[1/50] 2026-04-06 → no data, skipped.
+[2/50] 2026-04-07 → no data, skipped.
+[3/50] 2026-04-08 → no data, skipped.
+[4/50] 2026-04-09 → no data, skipped.
+[5/50] 2026-04-10 → no data, skipped.
+[6/50] 2026-04-11 → no data, skipped.
+[7/50] 2026-04-12 → no data, skipped.
+[8/50] 2026-04-13 → no data, skipped.
+[9/50] 2026-04-14 → no data, skipped.
+[10/50] 2026-04-15 → no data, skipped.
+[11/50] 2026-04-16 → no data, skipped.
+[12/50] 2026-04-17 → no data, skipped.
+[13/50] 2026-04-18 → no data, skipped.
+[14/50] 2026-04-19 → no data, skipped.
+[15/50] 2026-04-20 → no data, skipped.
+[16/50] 2026-04-21 → no data, skipped.
+[17/50] 2026-04-22 → no data, skipped.
+[18/50] 2026-04-23 → no data, skipped.
+[19/50] 2026-04-24 → no data, skipped.
+[20/50] 2026-04-25 → no data, skipped.
+[21/50] 2026-04-26 → no data, skipped.
+[22/50] 2026-04-27 → no data, skipped.
+[23/50] 2026-04-28 → no data, skipped.
+[24/50] 2026-04-29 → no data, skipped.
+[25/50] 2026-04-30 → no data, skipped.
+[26/50] 2026-05-01 → no data, skipped.
+[27/50] 2026-05-02 → no data, skipped.
+[28/50] 2026-05-03 → no data, skipped.
+[29/50] 2026-05-04 → no data, skipped.
+[30/50] 2026-05-05 → no data, skipped.
+[31/50] 2026-05-06 → no data, skipped.
+[32/50] 2026-05-07 → no data, skipped.
+[33/50] 2026-05-08 → no data, skipped.
+[34/50] 2026-05-09 → no data, skipped.
+[35/50] 2026-05-10 → no data, skipped.
+[36/50] 2026-05-11 → no data, skipped.
+[37/50] 2026-05-12 → no data, skipped.
+[38/50] 2026-05-13 → no data, skipped.
+[39/50] 2026-05-14 → no data, skipped.
+[40/50] 2026-05-15 → no data, skipped.
+[41/50] 2026-05-16 → no data, skipped.
+[42/50] 2026-05-17 → no data, skipped.
+[43/50] 2026-05-18 → no data, skipped.
+[44/50] 2026-05-19 → no data, skipped.
+[45/50] 2026-05-20 → no data, skipped.
+[46/50] 2026-05-21 → no data, skipped.
+[47/50] 2026-05-22 → no data, skipped.
+[48/50] 2026-05-23 → no data, skipped.
+[49/50] 2026-07-04 → 107,175 rows | 10.02 MB → 2.15 MB (4.7× compression)
+[50/50] 2026-07-05 → no data – cleared stale Redis key.
+
+── Done ──────────────────────────────────────────────────────────
+   Stored : 1 days
+   Skipped: 49 days (no data in ClickHouse)
+
+◇ injected env (15) from .env // tip: ⌘ override existing { override: true }
+
+── Pubmatic snapshot: 2026-07-06T05:00:02.055Z ────────────────
+
+Expected : 91 days
+In Redis : 42 days (up to date)
+To fetch : 49 days (2 forced-fresh + missing)
+
+Fetching 49 day(s) from ClickHouse…
+
+[1/49] 2026-04-07 → no data, skipped.
+[2/49] 2026-04-08 → no data, skipped.
+[3/49] 2026-04-09 → no data, skipped.
+[4/49] 2026-04-10 → no data, skipped.
+[5/49] 2026-04-11 → no data, skipped.
+[6/49] 2026-04-12 → no data, skipped.
+[7/49] 2026-04-13 → no data, skipped.
+[8/49] 2026-04-14 → no data, skipped.
+[9/49] 2026-04-15 → no data, skipped.
+[10/49] 2026-04-16 → no data, skipped.
+[11/49] 2026-04-17 → no data, skipped.
+[12/49] 2026-04-18 → no data, skipped.
+[13/49] 2026-04-19 → no data, skipped.
+[14/49] 2026-04-20 → no data, skipped.
+[15/49] 2026-04-21 → no data, skipped.
+[16/49] 2026-04-22 → no data, skipped.
+[17/49] 2026-04-23 → no data, skipped.
+[18/49] 2026-04-24 → no data, skipped.
+[19/49] 2026-04-25 → no data, skipped.
+[20/49] 2026-04-26 → no data, skipped.
+[21/49] 2026-04-27 → no data, skipped.
+[22/49] 2026-04-28 → no data, skipped.
+[23/49] 2026-04-29 → no data, skipped.
+[24/49] 2026-04-30 → no data, skipped.
+[25/49] 2026-05-01 → no data, skipped.
+[26/49] 2026-05-02 → no data, skipped.
+[27/49] 2026-05-03 → no data, skipped.
+[28/49] 2026-05-04 → no data, skipped.
+[29/49] 2026-05-05 → no data, skipped.
+[30/49] 2026-05-06 → no data, skipped.
+[31/49] 2026-05-07 → no data, skipped.
+[32/49] 2026-05-08 → no data, skipped.
+[33/49] 2026-05-09 → no data, skipped.
+[34/49] 2026-05-10 → no data, skipped.
+[35/49] 2026-05-11 → no data, skipped.
+[36/49] 2026-05-12 → no data, skipped.
+[37/49] 2026-05-13 → no data, skipped.
+[38/49] 2026-05-14 → no data, skipped.
+[39/49] 2026-05-15 → no data, skipped.
+[40/49] 2026-05-16 → no data, skipped.
+[41/49] 2026-05-17 → no data, skipped.
+[42/49] 2026-05-18 → no data, skipped.
+[43/49] 2026-05-19 → no data, skipped.
+[44/49] 2026-05-20 → no data, skipped.
+[45/49] 2026-05-21 → no data, skipped.
+[46/49] 2026-05-22 → no data, skipped.
+[47/49] 2026-05-23 → no data, skipped.
+[48/49] 2026-07-05 → 106,921 rows | 10.00 MB → 2.15 MB (4.7× compression)
+[49/49] 2026-07-06 → no data – cleared stale Redis key.
+
+── Done ──────────────────────────────────────────────────────────
+   Stored : 1 days
+   Skipped: 48 days (no data in ClickHouse)
+
+◇ injected env (15) from .env // tip: ⌘ override existing { override: true }
+
+── Pubmatic snapshot: 2026-07-07T05:00:01.451Z ────────────────
+
+Expected : 91 days
+In Redis : 43 days (up to date)
+To fetch : 48 days (2 forced-fresh + missing)
+
+Fetching 48 day(s) from ClickHouse…
+
+[1/48] 2026-04-08 → no data, skipped.
+[2/48] 2026-04-09 → no data, skipped.
+[3/48] 2026-04-10 → no data, skipped.
+[4/48] 2026-04-11 → no data, skipped.
+[5/48] 2026-04-12 → no data, skipped.
+[6/48] 2026-04-13 → no data, skipped.
+[7/48] 2026-04-14 → no data, skipped.
+[8/48] 2026-04-15 → no data, skipped.
+[9/48] 2026-04-16 → no data, skipped.
+[10/48] 2026-04-17 → no data, skipped.
+[11/48] 2026-04-18 → no data, skipped.
+[12/48] 2026-04-19 → no data, skipped.
+[13/48] 2026-04-20 → no data, skipped.
+[14/48] 2026-04-21 → no data, skipped.
+[15/48] 2026-04-22 → no data, skipped.
+[16/48] 2026-04-23 → no data, skipped.
+[17/48] 2026-04-24 → no data, skipped.
+[18/48] 2026-04-25 → no data, skipped.
+[19/48] 2026-04-26 → no data, skipped.
+[20/48] 2026-04-27 → no data, skipped.
+[21/48] 2026-04-28 → no data, skipped.
+[22/48] 2026-04-29 → no data, skipped.
+[23/48] 2026-04-30 → no data, skipped.
+[24/48] 2026-05-01 → no data, skipped.
+[25/48] 2026-05-02 → no data, skipped.
+[26/48] 2026-05-03 → no data, skipped.
+[27/48] 2026-05-04 → no data, skipped.
+[28/48] 2026-05-05 → no data, skipped.
+[29/48] 2026-05-06 → no data, skipped.
+[30/48] 2026-05-07 → no data, skipped.
+[31/48] 2026-05-08 → no data, skipped.
+[32/48] 2026-05-09 → no data, skipped.
+[33/48] 2026-05-10 → no data, skipped.
+[34/48] 2026-05-11 → no data, skipped.
+[35/48] 2026-05-12 → no data, skipped.
+[36/48] 2026-05-13 → no data, skipped.
+[37/48] 2026-05-14 → no data, skipped.
+[38/48] 2026-05-15 → no data, skipped.
+[39/48] 2026-05-16 → no data, skipped.
+[40/48] 2026-05-17 → no data, skipped.
+[41/48] 2026-05-18 → no data, skipped.
+[42/48] 2026-05-19 → no data, skipped.
+[43/48] 2026-05-20 → no data, skipped.
+[44/48] 2026-05-21 → no data, skipped.
+[45/48] 2026-05-22 → no data, skipped.
+[46/48] 2026-05-23 → no data, skipped.
+[47/48] 2026-07-06 → 104,768 rows | 9.78 MB → 2.09 MB (4.7× compression)
+[48/48] 2026-07-07 → no data – cleared stale Redis key.
+
+── Done ──────────────────────────────────────────────────────────
+   Stored : 1 days
+   Skipped: 47 days (no data in ClickHouse)
+
+◇ injected env (15) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+
+── Pubmatic snapshot: 2026-07-08T05:00:02.204Z ────────────────
+
+Expected : 91 days
+In Redis : 44 days (up to date)
+To fetch : 47 days (2 forced-fresh + missing)
+
+Fetching 47 day(s) from ClickHouse…
+
+[1/47] 2026-04-09 → no data, skipped.
+[2/47] 2026-04-10 → no data, skipped.
+[3/47] 2026-04-11 → no data, skipped.
+[4/47] 2026-04-12 → no data, skipped.
+[5/47] 2026-04-13 → no data, skipped.
+[6/47] 2026-04-14 → no data, skipped.
+[7/47] 2026-04-15 → no data, skipped.
+[8/47] 2026-04-16 → no data, skipped.
+[9/47] 2026-04-17 → no data, skipped.
+[10/47] 2026-04-18 → no data, skipped.
+[11/47] 2026-04-19 → no data, skipped.
+[12/47] 2026-04-20 → no data, skipped.
+[13/47] 2026-04-21 → no data, skipped.
+[14/47] 2026-04-22 → no data, skipped.
+[15/47] 2026-04-23 → no data, skipped.
+[16/47] 2026-04-24 → no data, skipped.
+[17/47] 2026-04-25 → no data, skipped.
+[18/47] 2026-04-26 → no data, skipped.
+[19/47] 2026-04-27 → no data, skipped.
+[20/47] 2026-04-28 → no data, skipped.
+[21/47] 2026-04-29 → no data, skipped.
+[22/47] 2026-04-30 → no data, skipped.
+[23/47] 2026-05-01 → no data, skipped.
+[24/47] 2026-05-02 → no data, skipped.
+[25/47] 2026-05-03 → no data, skipped.
+[26/47] 2026-05-04 → no data, skipped.
+[27/47] 2026-05-05 → no data, skipped.
+[28/47] 2026-05-06 → no data, skipped.
+[29/47] 2026-05-07 → no data, skipped.
+[30/47] 2026-05-08 → no data, skipped.
+[31/47] 2026-05-09 → no data, skipped.
+[32/47] 2026-05-10 → no data, skipped.
+[33/47] 2026-05-11 → no data, skipped.
+[34/47] 2026-05-12 → no data, skipped.
+[35/47] 2026-05-13 → no data, skipped.
+[36/47] 2026-05-14 → no data, skipped.
+[37/47] 2026-05-15 → no data, skipped.
+[38/47] 2026-05-16 → no data, skipped.
+[39/47] 2026-05-17 → no data, skipped.
+[40/47] 2026-05-18 → no data, skipped.
+[41/47] 2026-05-19 → no data, skipped.
+[42/47] 2026-05-20 → no data, skipped.
+[43/47] 2026-05-21 → no data, skipped.
+[44/47] 2026-05-22 → no data, skipped.
+[45/47] 2026-05-23 → no data, skipped.
+[46/47] 2026-07-07 → 41,755 rows | 3.86 MB → 794.2 KB (5.0× compression)
+[47/47] 2026-07-08 → no data – cleared stale Redis key.
+
+── Done ──────────────────────────────────────────────────────────
+   Stored : 1 days
+   Skipped: 46 days (no data in ClickHouse)
+

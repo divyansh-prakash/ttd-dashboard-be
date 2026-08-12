@@ -1,0 +1,140 @@
+◇ injected env (15) from .env // tip: ⌘ suppress logs { quiet: true }
+
+── TTD snapshot: 2026-07-01T05:10:01.629Z ────────────────
+
+Expected : 91 days
+In Redis : 85 days (up to date)
+To fetch : 6 days (2 forced-fresh + missing)
+
+Fetching 6 day(s) from ClickHouse…
+
+[1/6] 2026-06-26 → 26,725 rows | 2.28 MB → 419.2 KB (5.6× compression)
+[2/6] 2026-06-27 → 27,556 rows | 2.35 MB → 433.9 KB (5.6× compression)
+[3/6] 2026-06-28 → 27,417 rows | 2.34 MB → 431.3 KB (5.6× compression)
+[4/6] 2026-06-29 → 26,827 rows | 2.29 MB → 421.0 KB (5.6× compression)
+[5/6] 2026-06-30 → 27,282 rows | 2.33 MB → 428.1 KB (5.6× compression)
+[6/6] 2026-07-01 → no data – cleared stale Redis key.
+
+── Done ──────────────────────────────────────────────────────────
+   Stored : 5 days
+   Skipped: 1 days (no data in ClickHouse)
+
+◇ injected env (15) from .env // tip: ⌘ enable debugging { debug: true }
+
+── TTD snapshot: 2026-07-02T05:10:02.163Z ────────────────
+
+Expected : 91 days
+In Redis : 89 days (up to date)
+To fetch : 2 days (2 forced-fresh + missing)
+
+Fetching 2 day(s) from ClickHouse…
+
+[1/2] 2026-07-01 → 24,442 rows | 2.09 MB → 378.6 KB (5.6× compression)
+[2/2] 2026-07-02 → no data – cleared stale Redis key.
+
+── Done ──────────────────────────────────────────────────────────
+   Stored : 1 days
+   Skipped: 1 days (no data in ClickHouse)
+
+◇ injected env (15) from .env // tip: ⌘ suppress logs { quiet: true }
+
+── TTD snapshot: 2026-07-03T05:10:02.195Z ────────────────
+
+Expected : 91 days
+In Redis : 89 days (up to date)
+To fetch : 2 days (2 forced-fresh + missing)
+
+Fetching 2 day(s) from ClickHouse…
+
+[1/2] 2026-07-02 → 27,240 rows | 2.33 MB → 428.4 KB (5.6× compression)
+[2/2] 2026-07-03 → no data – cleared stale Redis key.
+
+── Done ──────────────────────────────────────────────────────────
+   Stored : 1 days
+   Skipped: 1 days (no data in ClickHouse)
+
+◇ injected env (15) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+
+── TTD snapshot: 2026-07-04T05:10:01.795Z ────────────────
+
+Expected : 91 days
+In Redis : 89 days (up to date)
+To fetch : 2 days (2 forced-fresh + missing)
+
+Fetching 2 day(s) from ClickHouse…
+
+[1/2] 2026-07-03 → 28,133 rows | 2.40 MB → 442.8 KB (5.6× compression)
+[2/2] 2026-07-04 → no data – cleared stale Redis key.
+
+── Done ──────────────────────────────────────────────────────────
+   Stored : 1 days
+   Skipped: 1 days (no data in ClickHouse)
+
+◇ injected env (15) from .env // tip: ⌘ enable debugging { debug: true }
+
+── TTD snapshot: 2026-07-05T05:10:01.679Z ────────────────
+
+Expected : 91 days
+In Redis : 89 days (up to date)
+To fetch : 2 days (2 forced-fresh + missing)
+
+Fetching 2 day(s) from ClickHouse…
+
+[1/2] 2026-07-04 → 27,752 rows | 2.37 MB → 437.2 KB (5.6× compression)
+[2/2] 2026-07-05 → no data – cleared stale Redis key.
+
+── Done ──────────────────────────────────────────────────────────
+   Stored : 1 days
+   Skipped: 1 days (no data in ClickHouse)
+
+◇ injected env (15) from .env // tip: ⌘ suppress logs { quiet: true }
+
+── TTD snapshot: 2026-07-06T05:10:02.085Z ────────────────
+
+Expected : 91 days
+In Redis : 89 days (up to date)
+To fetch : 2 days (2 forced-fresh + missing)
+
+Fetching 2 day(s) from ClickHouse…
+
+[1/2] 2026-07-05 → 27,742 rows | 2.37 MB → 437.6 KB (5.5× compression)
+[2/2] 2026-07-06 → no data – cleared stale Redis key.
+
+── Done ──────────────────────────────────────────────────────────
+   Stored : 1 days
+   Skipped: 1 days (no data in ClickHouse)
+
+◇ injected env (15) from .env // tip: ⌘ suppress logs { quiet: true }
+
+── TTD snapshot: 2026-07-07T05:10:01.890Z ────────────────
+
+Expected : 91 days
+In Redis : 89 days (up to date)
+To fetch : 2 days (2 forced-fresh + missing)
+
+Fetching 2 day(s) from ClickHouse…
+
+[1/2] 2026-07-06 → 26,875 rows | 2.29 MB → 422.0 KB (5.6× compression)
+[2/2] 2026-07-07 → no data – cleared stale Redis key.
+
+── Done ──────────────────────────────────────────────────────────
+   Stored : 1 days
+   Skipped: 1 days (no data in ClickHouse)
+
+◇ injected env (15) from .env // tip: ⌘ override existing { override: true }
+
+── TTD snapshot: 2026-07-08T05:10:01.752Z ────────────────
+
+Expected : 91 days
+In Redis : 89 days (up to date)
+To fetch : 2 days (2 forced-fresh + missing)
+
+Fetching 2 day(s) from ClickHouse…
+
+[1/2] 2026-07-07 → 27,317 rows | 2.33 MB → 429.1 KB (5.6× compression)
+[2/2] 2026-07-08 → no data – cleared stale Redis key.
+
+── Done ──────────────────────────────────────────────────────────
+   Stored : 1 days
+   Skipped: 1 days (no data in ClickHouse)
+
